@@ -1,0 +1,71 @@
+# =============================================================================
+# SC BASELINE — CẤU HÌNH ĐÓNG BĂNG  (mốc: v0.1-sc-baseline)
+# =============================================================================
+# File này là HỢP ĐỒNG của mốc chuẩn: mọi con số SC baseline trong luận án/bài
+# báo phải tái tạo được từ đúng file này bằng một lệnh:
+#     python3 scripts/run_sc_baseline.py --config configs/sc_baseline.yaml
+# Thay đổi bất kỳ trường nào => KHÔNG còn là v0.1; phải qua branch + tag mới.
+
+version: v0.1-sc-baseline
+frozen_date: "2026-07-25"
+owner: "NCS Dinh Van Nam — my-phd-polar (GVHD: TS. Le Van Thuan)"   # sua 14/09/2026 theo DEC-REQ-4: chi la metadata ghi cong, khong phai tham so khoa hoc
+
+code:
+  configs:                       # hai cấu hình mã của mốc chuẩn (SC thuần, KHÔNG CRC)
+    - { N: 128,  K: 64 }
+    - { N: 1024, K: 512 }
+  rate_definition: "R = K / N (K = bit dữ liệu; mốc SC thuần nên K_total = K)"
+  crc: none
+  construction:
+    method: gaussian_approximation      # Trifonov/Chung: phi(x)=exp(-0.4527 x^0.859 + 0.0218)
+    design_ebn0_db: 2.0
+    tie_breaking: "argsort ổn định theo mean-LLR tăng dần; frozen = N-K kênh yếu nhất"
+    frozen_bit_value: 0
+  ordering: "TỰ NHIÊN (không bit-reversal); information set liệt kê theo chỉ số tăng dần"
+  generator: "x = u · F^{⊗n}, F = [[1,0],[1,1]]  (KHÔNG nhân B_N)"
+  verification_gate:            # script từ chối chạy nếu bất kỳ mục nào FAIL
+    - "polar_transform(I_8) == kron(F,F,F)"
+    - "frozen set N=8, K=4 == {0,1,2,4} (Bhattacharyya) và GA trùng"
+    - "sigma(2 dB, R=1/2) == 0.794328 (±1e-9)"
+    - "round-trip dấu LLR: LLR > 0 ⇒ bit 0"
+
+channel:
+  modulation: "BPSK: bit 0 → +1, bit 1 → −1"
+  model: "AWGN thực, y = s + sigma·N(0,1), float32"
+  noise_variance: "sigma^2 = 1 / (2 · R · 10^(EbN0_dB/10))   với R = K/N"
+  llr: "L_i = 2·y_i / sigma^2   (L_i > 0 ⇒ bit 0)"
+  ebn0_grid_db:
+    n128:  [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0]
+    n1024: [1.0, 1.5, 2.0, 2.5, 3.0]
+
+decoder:
+  algorithm: successive_cancellation
+  f_function: "exact boxplus: sign(a)sign(b)·min(|a|,|b|) + log1p(e^{-|a+b|}) − log1p(e^{-|a−b|})"
+  g_function: "g(a,b,c) = b + (1−2c)·a   (c = partial sum con trái)"
+  frozen_bit_decision: "u_i = 0 (ép cứng)"
+  info_bit_decision: "u_i = 1 nếu L_i < 0, ngược lại 0"
+  partial_sums: "đệ quy: return concat(x_left XOR x_right, x_right)"
+  output_mapping: "û = u_hat[:, information_set] theo chỉ số tăng dần"
+  note: "min-sum chỉ là tùy chọn deployment (--mode minsum), KHÔNG thuộc mốc v0.1"
+
+metrics:
+  ber: "lỗi bit dữ liệu / (frames · K)"
+  fer: "frame có ≥1 bit dữ liệu sai / frames  (FER ≡ BLER: một khối = một frame)"
+  confidence_interval: "Clopper–Pearson 95% cho FER (frame là Bernoulli độc lập);
+                        BER không kèm CI vì lỗi bit tương quan trong frame"
+  stopping_rule:
+    n128:  { target_frame_errors: 500, max_frames: 2000000 }
+    n1024: { target_frame_errors: 300, max_frames: 1000000 }
+  publication_rule: "chỉ công bố điểm có frame_errors ≥ 100"
+
+reproducibility:
+  seed: 20260724
+  rng_policy: "np.random.default_rng([seed, point_index]) — độc lập từng điểm SNR;
+               stream phụ thuộc BATCH ⇒ tái lập bit-exact cần giữ nguyên batch"
+  batch: { n128: 4000, n1024: 1500 }
+  outputs:
+    results: "results/sc_baseline/sc_N{N}_K{K}.csv (+ .meta.json, checksum trong summary.json)"
+    figure: "figures/sc_baseline_ber_fer.png"
+    report: "docs/sc_baseline_report.md"
+  environment: "Python ≥3.11, numpy ≥1.26, scipy ≥1.11, matplotlib ≥3.8"
+  rerun_command: "python3 scripts/run_sc_baseline.py --config configs/sc_baseline.yaml"

@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Operations of each component for $(1024,512)$ and $T=4$, with $\mathrm{sort}(n)=n\lceil\log_2 n\rceil-2^{\lceil\log_2 n\rceil}+1$ and $\mathrm{sel}(n,m)=(n-1)+(m-1)\lceil\log_2 n\rceil$ comparisons. A value divided by $S=10\,240$ is a count in SPE.}
+\label{tab:cost}
+\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Component & Operations & Value \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Every frame, logistic gate}} \\
+\enspace minima, sums, counts & $5K+2N-4$ & 4604 \\
+\enspace standard deviation & $2K+3$ & 1027 \\
+\enspace quantiles, inner product, threshold & $\mathrm{sel}(K,\tfrac K2{+}1)+4+13$ & 2832 \\
+\multicolumn{2}{@{}l}{\emph{Every frame, gate $\mathcal H$:} minimum and threshold, $K$} & 512 \\
+\multicolumn{3}{@{}l}{\emph{Every activation}} \\
+\enspace DSCF metric & $3K-1$ & 1535 \\
+\enspace DSCF rules: choose $T$, compare PMs & $\mathrm{sel}(K,T)+T$ & 542 \\
+\enspace $\mathcal R$: sort $M_{0.3}$ & $\mathrm{sort}(K)$ & 4097 \\
+\enspace $\mathcal R$: pool and inputs & $8\lceil\log_2 32\rceil+8+66+33$ & 147 \\
+\enspace $\mathcal R$: network MACs and activations & $32{\cdot}264+32{\cdot}24$ & 9216 \\
+\enspace $\mathcal R$: choose $T$, compare PMs & $\mathrm{sel}(32,T)+T$ & 50 \\
+\enspace $\mathcal R$ with gate $\mathcal H$: mean, count & $2K-1$ & 1023 \\
+\enspace $\mathcal R$ with gate $\mathcal H$: $32$ smallest $|\Lambda_i|$ & $\mathrm{sel}(K,32)$ & 790 \\
+\bottomrule
+\end{tabular}
+\end{table}

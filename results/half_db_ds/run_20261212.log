@@ -1,0 +1,13 @@
+    25000/30000 [  99.2s] SC 0.3094 act 0.611 dscf@4 0.19760 nn2@4 0.14384 dscf_a@4 0.14932
+    30000/30000 [ 120.6s] SC 0.3113 act 0.613 dscf@4 0.19833 nn2@4 0.14533 dscf_a@4 0.15110
+# saved N512_K256_20261212_a07.* (120.6 s) alpha_t=0.7 pm_dev=6.02e-06 viol=0 floor=3391
+    dscf T=1 FER 0.25407 C 1.649 | miss 51 multi 2953 ml0 387 | rank 4213 pm 0 harm 18
+    dscf T=4 FER 0.19833 C 3.487 | miss 51 multi 2953 ml0 387 | rank 2519 pm 4 harm 36
+    dscf T=8 FER 0.16890 C 5.938 | miss 51 multi 2953 ml0 387 | rank 1606 pm 10 harm 60
+     nn2 T=1 FER 0.20927 C 2.772 | miss 51 multi 2953 ml0 387 | rank 2805 pm 0 harm 82
+     nn2 T=4 FER 0.14533 C 4.610 | miss 51 multi 2953 ml0 387 | rank 770 pm 65 harm 134
+     nn2 T=8 FER 0.12980 C 7.061 | miss 51 multi 2953 ml0 387 | rank 250 pm 99 harm 154
+  dscf_a T=1 FER 0.21750 C 1.649 | miss 51 multi 2953 ml0 387 | rank 3069 pm 0 harm 65
+  dscf_a T=4 FER 0.15110 C 3.487 | miss 51 multi 2953 ml0 387 | rank 964 pm 49 harm 129
+  dscf_a T=8 FER 0.13247 C 5.938 | miss 51 multi 2953 ml0 387 | rank 336 pm 96 harm 151
+EXIT=0

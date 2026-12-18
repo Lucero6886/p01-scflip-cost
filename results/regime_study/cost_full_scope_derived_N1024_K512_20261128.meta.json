@@ -1,0 +1,209 @@
+{
+ "classification": "DERIVED — formula-based operation count; not a measurement; not area, energy or latency",
+ "source": "N1024_K512_20261128.csv",
+ "N": 1024,
+ "K": 512,
+ "S": 10240,
+ "unit": "one SC pass = N*log2(N) node operations; every arithmetic operation weighs 1",
+ "comparison_counts": {
+  "sort": "n*ceil(log2 n) - 2^ceil(log2 n) + 1",
+  "select": "(n - 1) + (m - 1)*ceil(log2 n)",
+  "topm": "min(sort(n), select(n, m))",
+  "sort_K": 4097,
+  "sort_32": 129
+ },
+ "pm_convention": "online: every SC pass updates the path metric at all N bits; PM_posthoc column = activated frames only",
+ "not_counted": [
+  "memory access",
+  "control",
+  "bit operations (partial sums)",
+  "SCL path copying"
+ ],
+ "differences_from_20261127": [
+  "SCL selection counted in comparisons (was one op per information bit in the lean column)",
+  "path metric charged on every pass (was activated frames only)",
+  "gate quantiles by partial selection of K/2 + 1 order statistics (was a full sort)",
+  "single convention; the 'coded' column is dropped"
+ ],
+ "components": {
+  "gate_always_on": [
+   {
+    "item": "gate: min of K leaf magnitudes",
+    "kind": "cmp",
+    "ops": 511,
+    "formula": "K - 1"
+   },
+   {
+    "item": "gate: sum of K leaf magnitudes (mean)",
+    "kind": "add",
+    "ops": 511,
+    "formula": "K - 1"
+   },
+   {
+    "item": "gate: sum of squares (std): K squares, mean^2, sqrt",
+    "kind": "mul",
+    "ops": 514,
+    "formula": "K + 2"
+   },
+   {
+    "item": "gate: sum of squares (std): accumulate",
+    "kind": "add",
+    "ops": 511,
+    "formula": "K - 1"
+   },
+   {
+    "item": "gate: three threshold counts",
+    "kind": "cmp",
+    "ops": 1536,
+    "formula": "3K"
+   },
+   {
+    "item": "gate: order statistics for the 5/10/25/50 % quantiles",
+    "kind": "cmp",
+    "ops": 2815,
+    "formula": "topm(K, K/2 + 1)"
+   },
+   {
+    "item": "gate: four quantile interpolations",
+    "kind": "mul",
+    "ops": 4,
+    "formula": "4"
+   },
+   {
+    "item": "gate: min of N channel magnitudes",
+    "kind": "cmp",
+    "ops": 1023,
+    "formula": "N - 1"
+   },
+   {
+    "item": "gate: sum of N channel magnitudes (mean)",
+    "kind": "add",
+    "ops": 1023,
+    "formula": "N - 1"
+   },
+   {
+    "item": "gate: 12-input dot product (standardisation, Platt and threshold folded)",
+    "kind": "mac",
+    "ops": 12,
+    "formula": "12"
+   }
+  ],
+  "per_activation_T4": {
+   "minllr": [
+    {
+     "item": "select T smallest leaf magnitudes (shared with the gate order statistics)",
+     "kind": "cmp",
+     "ops": 0,
+     "formula": "0"
+    },
+    {
+     "item": "output: T path-metric comparisons",
+     "kind": "cmp",
+     "ops": 4,
+     "formula": "T"
+    }
+   ],
+   "dscf": [
+    {
+     "item": "metric: K softplus look-ups",
+     "kind": "lut",
+     "ops": 512,
+     "formula": "K"
+    },
+    {
+     "item": "metric: prefix sums and K additions",
+     "kind": "add",
+     "ops": 1023,
+     "formula": "2K - 1"
+    },
+    {
+     "item": "select T smallest metric values",
+     "kind": "cmp",
+     "ops": 538,
+     "formula": "topm(K, T)"
+    },
+    {
+     "item": "output: T path-metric comparisons",
+     "kind": "cmp",
+     "ops": 4,
+     "formula": "T"
+    }
+   ],
+   "nn2": [
+    {
+     "item": "metric: K softplus look-ups",
+     "kind": "lut",
+     "ops": 512,
+     "formula": "K"
+    },
+    {
+     "item": "metric: prefix sums and K additions",
+     "kind": "add",
+     "ops": 1023,
+     "formula": "2K - 1"
+    },
+    {
+     "item": "ranker: full sort of K metric values (global DSCF rank feature, top-8)",
+     "kind": "cmp",
+     "ops": 4097,
+     "formula": "sort(K)"
+    },
+    {
+     "item": "ranker: pool merge, de-duplication and back-fill",
+     "kind": "cmp",
+     "ops": 48,
+     "formula": "8 + 8*5"
+    },
+    {
+     "item": "ranker: candidate features (66 look-ups, 33 multiplications)",
+     "kind": "lut",
+     "ops": 99,
+     "formula": "3*32 + 3"
+    },
+    {
+     "item": "ranker: multiply-accumulates 32*(10*24 + 24)",
+     "kind": "mac",
+     "ops": 8448,
+     "formula": "32*(10*24 + 24)"
+    },
+    {
+     "item": "ranker: hidden activations 32*24",
+     "kind": "cmp",
+     "ops": 768,
+     "formula": "32*24"
+    },
+    {
+     "item": "ranker: select T best of 32 scores",
+     "kind": "cmp",
+     "ops": 46,
+     "formula": "topm(32, T)"
+    },
+    {
+     "item": "output: T path-metric comparisons",
+     "kind": "cmp",
+     "ops": 4,
+     "formula": "T"
+    }
+   ]
+  },
+  "gated_formula": "C_f = (1 + a*T) + G/S + a*P(T)/S + (1 + a*T)*N/S ; G = gate ops, P(T) = per-activation ops",
+  "scl_formula": "C_f = node/S + [L*(N - K) + 2*L*K]/S + K*select(2L, L)/S",
+  "scl": {
+   "L2": {
+    "node_ops": 20480,
+    "node_ops_source": "frozen CSV",
+    "pm_ops": 3072,
+    "select_ops": 2560,
+    "select_per_info_bit": 5
+   },
+   "L4": {
+    "node_ops": 40960,
+    "node_ops_source": "frozen CSV",
+    "pm_ops": 6144,
+    "select_ops": 8192,
+    "select_per_info_bit": 16
+   }
+  }
+ },
+ "schema_version": "cost-full-scope-2"
+}

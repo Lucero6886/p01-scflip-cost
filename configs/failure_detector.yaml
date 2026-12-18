@@ -1,0 +1,57 @@
+# =============================================================================
+# FAILURE DETECTOR (GĐ6) — cấu hình huấn luyện/đánh giá
+# =============================================================================
+#   python3 scripts/train_failure_detector.py      # fit + calibration + chọn η (train/val)
+#   python3 scripts/evaluate_failure_detector.py   # MỞ TEST MỘT LẦN + 2 hình
+# Dataset: results/sc_error_dataset (sc-error-dataset-v1; 3 stream seed độc lập).
+
+version: failure-detector-v1
+dataset: sc-error-dataset-v1
+
+input_features:            # 12 đặc trưng từ dataset (đúng schema; ánh xạ với yêu cầu)
+  - min_abs_dec_llr        #  min |Λ_i^SC|
+  - mean_abs_dec_llr       #  mean |Λ_i^SC|
+  - std_abs_dec_llr        #  variance/độ tán (dạng std)
+  - n_low_tau0.5           #  số bit tin cậy thấp, 3 ngưỡng τ
+  - n_low_tau1
+  - n_low_tau2
+  - q5_abs_dec_llr         #  quantiles của |Λ|
+  - q10_abs_dec_llr
+  - q25_abs_dec_llr
+  - q50_abs_dec_llr
+  - min_abs_llr_ch
+  - mean_abs_llr_ch
+crc_indicator: "KHÔNG có trong kiến trúc này (SC thuần, không CRC). Biến thể có CRC
+  là kiến trúc khác (CRC gần như định nghĩa nhãn) — bàn trong báo cáo, không trộn."
+
+output: "p_fail = P(SC frame error) — sigmoid(logit / T), T hiệu chỉnh trên val"
+
+models:                     # đều luôn-chạy trên MỌI frame => phải cực nhỏ
+  logistic: { params: 13, macs_per_frame: 12, seed: 42 }
+  mlp:      { hidden: 8, params: 113, macs_per_frame: 104, seed: 42 }
+baseline_1feature: "min_abs_dec_llr (AUROC 0.960/0.970 — mô hình học phải vượt)"
+
+training:
+  pooling: "gộp 3 SNR mỗi cấu hình (một detector cho một mã — deployment không biết SNR)"
+  class_imbalance: "pos_weight = Σw_neg/Σw_pos (cân bằng lớp trong loss);
+                    đánh giá dùng sample_weight thuần (phân bố thật)"
+  logistic: { epochs: 300, lr: 0.05, batch: 8192 }
+  mlp:      { epochs: 200, lr: 0.005, batch: 4096 }
+  calibration: "temperature scaling, fit trên VAL (grid log 0.25–4)"
+
+operating_points:           # chọn η trên VAL, báo cáo trên TEST
+  recall_first: "η nhỏ nhất sao cho recall_val ≥ 0.99 (bỏ sót ≤1% frame lỗi)"
+  budget_2xfer: "η lớn nhất sao cho activation_val ≤ 2 × FER_thật (ngân sách chặt)"
+
+metrics: [accuracy, precision, recall, f1, roc_auc, fpr, fnr,
+          activation_rate, missed_failure_rate_abs,
+          unnecessary_activation_rate_abs, ece_before_after_calibration]
+
+test_discipline: "TEST mở đúng MỘT lần trong evaluate (kết quả headline v1);
+  mọi vòng lặp thiết kế tiếp theo chỉ dùng train/val."
+
+outputs:
+  models: "results/failure_detector/{lr,mlp}_N{N}.npz (kèm mu/sd/T/η trong meta)"
+  metrics: "results/failure_detector/metrics_{val,test}.json"
+  figures: [figures/failure_detector_roc.png, figures/activation_tradeoff.png]
+  report: docs/failure_detector_report.md

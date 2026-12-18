@@ -1,0 +1,374 @@
+{
+ "purpose": "EXP-025: operation count of the ranker R behind gate H when its frame statistics are no longer shared with the gate",
+ "classification": "DERIVED - normalized unit-weight operation count; a formula, not a measurement; not area, energy or latency",
+ "schema_version": "cost-gate-h-ranker-1",
+ "N": 1024,
+ "K": 512,
+ "T": 4,
+ "S": 10240,
+ "finding": "cost_unit_weight.py (version 3) did not charge the mean and the count below 1 of the leaf magnitudes to R behind gate H; behind the logistic gate they are computed by the gate on every frame and counted once",
+ "frame_statistics_not_supplied_by_gate_H": [
+  {
+   "item": "R behind gate H: sum of K leaf magnitudes (mean)",
+   "kind": "add",
+   "ops": 511,
+   "formula": "K - 1"
+  },
+  {
+   "item": "R behind gate H: count of leaf magnitudes below 1",
+   "kind": "cmp",
+   "ops": 512,
+   "formula": "K"
+  }
+ ],
+ "P_R_T4": {
+  "behind_logistic_gate": 15045,
+  "behind_gate_H": 16068,
+  "extra": 1023,
+  "behind_logistic_gate_sc": 1.46923828125,
+  "behind_gate_H_sc": 1.569140625
+ },
+ "breakeven_against_scl2": {
+  "H_R_as_in_exp024": 0.23854844345351994,
+  "H_R_with_frame_statistics": 0.23455598455598461,
+  "H_D_unchanged": 0.30418178346381525,
+  "scl2": 2.55009765625
+ },
+ "breakeven_H_R_over_243_weightings": {
+  "min": 0.18359815632400292,
+  "max": 0.2818719083771034,
+  "combos": 243
+ },
+ "constants_of_the_row_sort_pool_features": {
+  "rows": [
+   {
+    "item": "R: pool merge, de-duplication and back-fill",
+    "kind": "cmp",
+    "ops": 48,
+    "formula": "8 + 8*5"
+   },
+   {
+    "item": "R: candidate features, 66 look-ups",
+    "kind": "lut",
+    "ops": 66,
+    "formula": "2*32 + 2"
+   },
+   {
+    "item": "R: candidate features, 33 multiplications",
+    "kind": "mac",
+    "ops": 33,
+    "formula": "32 + 1"
+   }
+  ],
+  "explanation": {
+   "48": "8 + 8*ceil(log2 32) comparisons: binary insertion of the 8 positions of smallest metric into the sorted 32-entry list and 8 comparisons for the back-fill",
+   "99": "66 look-ups (ln(1 + x) of the leaf magnitude and of the metric at 32 candidates, of the frame mean and of the frame minimum) + 33 multiplications (one reciprocal of the frame mean and 32 normalizations by it)"
+  }
+ },
+ "points": {
+  "1.5": {
+   "Hr": {
+    "activation": 0.6932333333333334,
+    "C_f_T": {
+     "1": {
+      "as_in_exp024": 2.929863043619792,
+      "with_frame_statistics": 2.999118678385417
+     },
+     "2": {
+      "as_in_exp024": 3.6928259016927085,
+      "with_frame_statistics": 3.7620815364583335
+     },
+     "3": {
+      "as_in_exp024": 4.455788759765625,
+      "with_frame_statistics": 4.52504439453125
+     },
+     "4": {
+      "as_in_exp024": 5.218751617838542,
+      "with_frame_statistics": 5.288007252604167
+     },
+     "5": {
+      "as_in_exp024": 5.981714475911458,
+      "with_frame_statistics": 6.050970110677083
+     },
+     "6": {
+      "as_in_exp024": 6.744677333984375,
+      "with_frame_statistics": 6.81393296875
+     },
+     "7": {
+      "as_in_exp024": 7.507640192057292,
+      "with_frame_statistics": 7.576895826822917
+     },
+     "8": {
+      "as_in_exp024": 8.270603050130209,
+      "with_frame_statistics": 8.339858684895834
+     }
+    }
+   },
+   "Ha": {
+    "activation": 0.6165666666666667,
+    "C_f_T": {
+     "1": {
+      "as_in_exp024": 2.7330228743489586,
+      "with_frame_statistics": 2.7946193294270834
+     },
+     "2": {
+      "as_in_exp024": 3.411607477213542,
+      "with_frame_statistics": 3.473203932291667
+     },
+     "3": {
+      "as_in_exp024": 4.0901920800781255,
+      "with_frame_statistics": 4.151788535156251
+     },
+     "4": {
+      "as_in_exp024": 4.768776682942709,
+      "with_frame_statistics": 4.830373138020834
+     },
+     "5": {
+      "as_in_exp024": 5.4473612858072915,
+      "with_frame_statistics": 5.508957740885417
+     },
+     "6": {
+      "as_in_exp024": 6.125945888671876,
+      "with_frame_statistics": 6.1875423437500015
+     },
+     "7": {
+      "as_in_exp024": 6.804530491536459,
+      "with_frame_statistics": 6.866126946614584
+     },
+     "8": {
+      "as_in_exp024": 7.483115094401041,
+      "with_frame_statistics": 7.5447115494791674
+     }
+    }
+   }
+  },
+  "2": {
+   "Hr": {
+    "activation": 0.2544866666666667,
+    "C_f_T": {
+     "1": {
+      "as_in_exp024": 1.8033895462239584,
+      "with_frame_statistics": 1.8288133606770836
+     },
+     "2": {
+      "as_in_exp024": 2.0834739928385417,
+      "with_frame_statistics": 2.1088978072916666
+     },
+     "3": {
+      "as_in_exp024": 2.363558439453125,
+      "with_frame_statistics": 2.38898225390625
+     },
+     "4": {
+      "as_in_exp024": 2.643642886067709,
+      "with_frame_statistics": 2.6690667005208337
+     },
+     "5": {
+      "as_in_exp024": 2.9237273326822923,
+      "with_frame_statistics": 2.9491511471354173
+     },
+     "6": {
+      "as_in_exp024": 3.2038117792968754,
+      "with_frame_statistics": 3.2292355937500004
+     },
+     "7": {
+      "as_in_exp024": 3.483896225911459,
+      "with_frame_statistics": 3.509320040364584
+     },
+     "8": {
+      "as_in_exp024": 3.763980672526041,
+      "with_frame_statistics": 3.789404486979167
+     }
+    }
+   },
+   "Ha": {
+    "activation": 0.23658666666666667,
+    "C_f_T": {
+     "1": {
+      "as_in_exp024": 1.7574316458333332,
+      "with_frame_statistics": 1.7810672083333334
+     },
+     "2": {
+      "as_in_exp024": 2.0178156041666666,
+      "with_frame_statistics": 2.0414511666666666
+     },
+     "3": {
+      "as_in_exp024": 2.2781995625,
+      "with_frame_statistics": 2.3018351249999998
+     },
+     "4": {
+      "as_in_exp024": 2.5385835208333334,
+      "with_frame_statistics": 2.562219083333333
+     },
+     "5": {
+      "as_in_exp024": 2.798967479166667,
+      "with_frame_statistics": 2.8226030416666665
+     },
+     "6": {
+      "as_in_exp024": 3.0593514374999997,
+      "with_frame_statistics": 3.082987
+     },
+     "7": {
+      "as_in_exp024": 3.319735395833333,
+      "with_frame_statistics": 3.3433709583333333
+     },
+     "8": {
+      "as_in_exp024": 3.5801193541666665,
+      "with_frame_statistics": 3.6037549166666665
+     }
+    }
+   }
+  },
+  "2.5": {
+   "Hr": {
+    "activation": 0.04789,
+    "C_f_T": {
+     "1": {
+      "as_in_exp024": 1.2729566396484375,
+      "with_frame_statistics": 1.277740962890625
+     },
+     "2": {
+      "as_in_exp024": 1.3256637001953124,
+      "with_frame_statistics": 1.3304480234375
+     },
+     "3": {
+      "as_in_exp024": 1.3783707607421876,
+      "with_frame_statistics": 1.383155083984375
+     },
+     "4": {
+      "as_in_exp024": 1.4310778212890625,
+      "with_frame_statistics": 1.43586214453125
+     },
+     "5": {
+      "as_in_exp024": 1.4837848818359374,
+      "with_frame_statistics": 1.4885692050781247
+     },
+     "6": {
+      "as_in_exp024": 1.5364919423828123,
+      "with_frame_statistics": 1.5412762656249999
+     },
+     "7": {
+      "as_in_exp024": 1.5891990029296879,
+      "with_frame_statistics": 1.5939833261718752
+     },
+     "8": {
+      "as_in_exp024": 1.6419060634765625,
+      "with_frame_statistics": 1.6466903867187497
+     }
+    }
+   },
+   "Ha": {
+    "activation": 0.049475,
+    "C_f_T": {
+     "1": {
+      "as_in_exp024": 1.2770260961914062,
+      "with_frame_statistics": 1.2819687646484375
+     },
+     "2": {
+      "as_in_exp024": 1.331477585449219,
+      "with_frame_statistics": 1.3364202539062502
+     },
+     "3": {
+      "as_in_exp024": 1.3859290747070312,
+      "with_frame_statistics": 1.3908717431640625
+     },
+     "4": {
+      "as_in_exp024": 1.4403805639648437,
+      "with_frame_statistics": 1.445323232421875
+     },
+     "5": {
+      "as_in_exp024": 1.4948320532226562,
+      "with_frame_statistics": 1.4997747216796875
+     },
+     "6": {
+      "as_in_exp024": 1.549283542480469,
+      "with_frame_statistics": 1.5542262109375002
+     },
+     "7": {
+      "as_in_exp024": 1.6037350317382812,
+      "with_frame_statistics": 1.6086777001953128
+     },
+     "8": {
+      "as_in_exp024": 1.6581865209960938,
+      "with_frame_statistics": 1.6631291894531248
+     }
+    }
+   }
+  },
+  "3": {
+   "Hr": {
+    "activation": 0.0069575,
+    "C_f_T": {
+     "1": {
+      "as_in_exp024": 1.167863245361328,
+      "with_frame_statistics": 1.1685583159179687
+     },
+     "2": {
+      "as_in_exp024": 1.1755205720214843,
+      "with_frame_statistics": 1.1762156425781247
+     },
+     "3": {
+      "as_in_exp024": 1.1831778986816406,
+      "with_frame_statistics": 1.1838729692382812
+     },
+     "4": {
+      "as_in_exp024": 1.1908352253417969,
+      "with_frame_statistics": 1.1915302958984375
+     },
+     "5": {
+      "as_in_exp024": 1.1984925520019531,
+      "with_frame_statistics": 1.1991876225585938
+     },
+     "6": {
+      "as_in_exp024": 1.2061498786621094,
+      "with_frame_statistics": 1.2068449492187499
+     },
+     "7": {
+      "as_in_exp024": 1.2138072053222655,
+      "with_frame_statistics": 1.2145022758789064
+     },
+     "8": {
+      "as_in_exp024": 1.221464531982422,
+      "with_frame_statistics": 1.2221596025390626
+     }
+    }
+   },
+   "Ha": {
+    "activation": 0.0073225,
+    "C_f_T": {
+     "1": {
+      "as_in_exp024": 1.1688003757324217,
+      "with_frame_statistics": 1.169531910644531
+     },
+     "2": {
+      "as_in_exp024": 1.1768594162597656,
+      "with_frame_statistics": 1.177590951171875
+     },
+     "3": {
+      "as_in_exp024": 1.1849184567871094,
+      "with_frame_statistics": 1.1856499916992187
+     },
+     "4": {
+      "as_in_exp024": 1.1929774973144531,
+      "with_frame_statistics": 1.1937090322265624
+     },
+     "5": {
+      "as_in_exp024": 1.2010365378417966,
+      "with_frame_statistics": 1.2017680727539062
+     },
+     "6": {
+      "as_in_exp024": 1.2090955783691406,
+      "with_frame_statistics": 1.2098271132812501
+     },
+     "7": {
+      "as_in_exp024": 1.2171546188964844,
+      "with_frame_statistics": 1.2178861538085939
+     },
+     "8": {
+      "as_in_exp024": 1.2252136594238283,
+      "with_frame_statistics": 1.2259451943359376
+     }
+    }
+   }
+  }
+ }
+}

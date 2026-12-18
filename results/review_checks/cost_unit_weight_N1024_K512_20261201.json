@@ -1,0 +1,551 @@
+{
+ "classification": "DERIVED - normalized unit-weight operation count; a formula, not a measurement; not area, energy or latency",
+ "schema_version": "cost-unit-weight-3",
+ "N": 1024,
+ "K": 512,
+ "T": 4,
+ "kinds": [
+  "node",
+  "pm",
+  "mac",
+  "cmp",
+  "add",
+  "lut"
+ ],
+ "activation_L12": {
+  "1.5": 0.6165666666666667,
+  "2.0": 0.23658666666666667,
+  "2.5": 0.049475,
+  "3.0": 0.0073225
+ },
+ "components": {
+  "gate_L12": [
+   {
+    "item": "gate: min of K leaf magnitudes",
+    "kind": "cmp",
+    "ops": 511,
+    "formula": "K - 1"
+   },
+   {
+    "item": "gate: sum of K leaf magnitudes (mean)",
+    "kind": "add",
+    "ops": 511,
+    "formula": "K - 1"
+   },
+   {
+    "item": "gate: std - K squares, scaling by 1/K, squared mean, square root",
+    "kind": "mac",
+    "ops": 515,
+    "formula": "K + 3"
+   },
+   {
+    "item": "gate: std - accumulate K squares, subtract",
+    "kind": "add",
+    "ops": 512,
+    "formula": "K"
+   },
+   {
+    "item": "gate: three threshold counts",
+    "kind": "cmp",
+    "ops": 1536,
+    "formula": "3K"
+   },
+   {
+    "item": "gate: order statistics for the 5/10/25/50 % quantiles",
+    "kind": "cmp",
+    "ops": 2815,
+    "formula": "sel(K, K/2 + 1)"
+   },
+   {
+    "item": "gate: four quantile interpolations",
+    "kind": "mac",
+    "ops": 4,
+    "formula": "4"
+   },
+   {
+    "item": "gate: min of N channel magnitudes",
+    "kind": "cmp",
+    "ops": 1023,
+    "formula": "N - 1"
+   },
+   {
+    "item": "gate: sum of N channel magnitudes (mean)",
+    "kind": "add",
+    "ops": 1023,
+    "formula": "N - 1"
+   },
+   {
+    "item": "gate: 12-input inner product (standardisation, Platt scaling and bias folded)",
+    "kind": "mac",
+    "ops": 12,
+    "formula": "12"
+   },
+   {
+    "item": "gate: threshold comparison",
+    "kind": "cmp",
+    "ops": 1,
+    "formula": "1"
+   }
+  ],
+  "gate_H": [
+   {
+    "item": "gate H: min of K leaf magnitudes",
+    "kind": "cmp",
+    "ops": 511,
+    "formula": "K - 1"
+   },
+   {
+    "item": "gate H: threshold comparison",
+    "kind": "cmp",
+    "ops": 1,
+    "formula": "1"
+   }
+  ],
+  "per_activation_T4": {
+   "D": [
+    {
+     "item": "metric: K softplus look-ups",
+     "kind": "lut",
+     "ops": 512,
+     "formula": "K"
+    },
+    {
+     "item": "metric: prefix sums and K additions",
+     "kind": "add",
+     "ops": 1023,
+     "formula": "2K - 1"
+    },
+    {
+     "item": "D: select the T smallest metric values",
+     "kind": "cmp",
+     "ops": 538,
+     "formula": "sel(K, T)"
+    },
+    {
+     "item": "output: T path-metric comparisons",
+     "kind": "cmp",
+     "ops": 4,
+     "formula": "T"
+    }
+   ],
+   "R": [
+    {
+     "item": "metric: K softplus look-ups",
+     "kind": "lut",
+     "ops": 512,
+     "formula": "K"
+    },
+    {
+     "item": "metric: prefix sums and K additions",
+     "kind": "add",
+     "ops": 1023,
+     "formula": "2K - 1"
+    },
+    {
+     "item": "R: full sort of K metric values (global rank feature, 8 smallest)",
+     "kind": "cmp",
+     "ops": 4097,
+     "formula": "sort(K)"
+    },
+    {
+     "item": "R: pool merge, de-duplication and back-fill",
+     "kind": "cmp",
+     "ops": 48,
+     "formula": "8 + 8*5"
+    },
+    {
+     "item": "R: candidate features, 66 look-ups",
+     "kind": "lut",
+     "ops": 66,
+     "formula": "2*32 + 2"
+    },
+    {
+     "item": "R: candidate features, 33 multiplications",
+     "kind": "mac",
+     "ops": 33,
+     "formula": "32 + 1"
+    },
+    {
+     "item": "R: network multiply-accumulates",
+     "kind": "mac",
+     "ops": 8448,
+     "formula": "32*(10*24 + 24)"
+    },
+    {
+     "item": "R: hidden ReLU",
+     "kind": "cmp",
+     "ops": 768,
+     "formula": "32*24"
+    },
+    {
+     "item": "R: select the T best of 32 scores",
+     "kind": "cmp",
+     "ops": 46,
+     "formula": "sel(32, T)"
+    },
+    {
+     "item": "output: T path-metric comparisons",
+     "kind": "cmp",
+     "ops": 4,
+     "formula": "T"
+    }
+   ]
+  },
+  "per_pass": [
+   {
+    "item": "node operations",
+    "kind": "node",
+    "ops": 10240,
+    "formula": "N*log2(N)"
+   },
+   {
+    "item": "path-metric update",
+    "kind": "pm",
+    "ops": 1024,
+    "formula": "N"
+   }
+  ],
+  "scl": {
+   "L2": [
+    {
+     "item": "SCL: node operations",
+     "kind": "node",
+     "ops": 20480,
+     "formula": "L*S"
+    },
+    {
+     "item": "SCL: path-metric updates",
+     "kind": "pm",
+     "ops": 3072,
+     "formula": "L(N - K) + 2LK"
+    },
+    {
+     "item": "SCL: keep L of 2L paths at every information bit",
+     "kind": "cmp",
+     "ops": 2560,
+     "formula": "K*sel(2L, L)"
+    },
+    {
+     "item": "SCL: final choice of the smallest path metric",
+     "kind": "cmp",
+     "ops": 1,
+     "formula": "L - 1"
+    }
+   ],
+   "L4": [
+    {
+     "item": "SCL: node operations",
+     "kind": "node",
+     "ops": 40960,
+     "formula": "L*S"
+    },
+    {
+     "item": "SCL: path-metric updates",
+     "kind": "pm",
+     "ops": 6144,
+     "formula": "L(N - K) + 2LK"
+    },
+    {
+     "item": "SCL: keep L of 2L paths at every information bit",
+     "kind": "cmp",
+     "ops": 8192,
+     "formula": "K*sel(2L, L)"
+    },
+    {
+     "item": "SCL: final choice of the smallest path metric",
+     "kind": "cmp",
+     "ops": 3,
+     "formula": "L - 1"
+    }
+   ]
+  },
+  "scl_late": {
+   "L2": [
+    {
+     "item": "SCL: node operations",
+     "kind": "node",
+     "ops": 18688,
+     "formula": "L*S - late start"
+    },
+    {
+     "item": "SCL: path-metric updates",
+     "kind": "pm",
+     "ops": 2945,
+     "formula": "L(N - K) + 2LK - late start"
+    },
+    {
+     "item": "SCL: keep L of 2L paths at every information bit",
+     "kind": "cmp",
+     "ops": 2555,
+     "formula": "K*sel(2L, L) - late start"
+    },
+    {
+     "item": "SCL: final choice of the smallest path metric",
+     "kind": "cmp",
+     "ops": 1,
+     "formula": "L - 1"
+    }
+   ],
+   "L4": [
+    {
+     "item": "SCL: node operations",
+     "kind": "node",
+     "ops": 34432,
+     "formula": "L*S - late start"
+    },
+    {
+     "item": "SCL: path-metric updates",
+     "kind": "pm",
+     "ops": 5633,
+     "formula": "L(N - K) + 2LK - late start"
+    },
+    {
+     "item": "SCL: keep L of 2L paths at every information bit",
+     "kind": "cmp",
+     "ops": 8160,
+     "formula": "K*sel(2L, L) - late start"
+    },
+    {
+     "item": "SCL: final choice of the smallest path metric",
+     "kind": "cmp",
+     "ops": 3,
+     "formula": "L - 1"
+    }
+   ]
+  }
+ },
+ "unit_weights": {
+  "S": 10240,
+  "gate_L12_ops": 8463,
+  "gate_H_ops": 512,
+  "P_D_T4": 2077,
+  "P_R_T4": 15045,
+  "scl2": 2.55009765625,
+  "scl4": 5.40029296875,
+  "scl2_late": 2.36220703125,
+  "scl4_late": 4.709765625,
+  "first_info_bits": [
+   127,
+   191,
+   222
+  ],
+  "node_ops_before_first_split": 1792,
+  "breakeven": {
+   "L12_D": 0.1354889355653152,
+   "L12_R": 0.10625447163940702,
+   "H_D": 0.30418178346381525,
+   "H_R": 0.23854844345351994,
+   "H_D_vs_late": 0.26336112702352926,
+   "L12_D_vs_late": 0.09466827912502918
+  },
+  "bias_variant": {
+   "P_R_T4_with_bias": 15813,
+   "cf_R_2dB": 3.3150483645833333,
+   "cf_R_2dB_with_bias": 3.332792364583333
+  },
+  "pm_weight2": {
+   "scl2": 2.85009765625,
+   "cf_L12_D_2dB": 3.2100681979166668,
+   "be_L12_D": 0.1646333131624666
+  }
+ },
+ "changes_from_cost_full_scope_2": [
+  "std: 2K + 3 (was 2K + 1: scaling by 1/K and the subtraction were missing)",
+  "logistic gate: 12 MAC + 1 threshold comparison (the comparison was missing)",
+  "SCL: L - 1 final path-metric comparisons added"
+ ],
+ "v2_reference": {
+  "G": 8460,
+  "P_D": 2077,
+  "P_R": 15045
+ },
+ "not_counted": [
+  "memory access",
+  "control",
+  "bit operations (partial sums)",
+  "SCL path copying",
+  "constant-table reads"
+ ],
+ "scl_count": "formula for a decoder that carries L paths from the first bit (as polarlib.scl does; its counters give exactly L*S node operations); 'late' = path l starts at information bit ceil(log2 l)",
+ "sensitivity": {
+  "grid": [
+   0.5,
+   1.0,
+   2.0
+  ],
+  "kinds_varied": [
+   "pm",
+   "mac",
+   "cmp",
+   "add",
+   "lut"
+  ],
+  "combos": 243,
+  "summary": {
+   "gate_L12": {
+    "unit": 0.82646484375,
+    "min": 0.413232421875,
+    "max": 1.6529296875
+   },
+   "gate_H": {
+    "unit": 0.05,
+    "min": 0.025,
+    "max": 0.1
+   },
+   "scl2": {
+    "unit": 2.55009765625,
+    "min": 2.275048828125,
+    "max": 3.1001953125
+   },
+   "scl4": {
+    "unit": 5.40029296875,
+    "min": 4.700146484375,
+    "max": 6.8005859375
+   },
+   "scl2_late": {
+    "unit": 2.36220703125,
+    "min": 2.093603515625,
+    "max": 2.8994140625
+   },
+   "be_L12_D": {
+    "unit": 0.1354889355653152,
+    "min": -0.011639436133982843,
+    "max": 0.2268357557705143
+   },
+   "be_L12_R": {
+    "unit": 0.10625447163940702,
+    "min": -0.007476014453627944,
+    "max": 0.2008839954476881
+   },
+   "be_H_D": {
+    "unit": 0.30418178346381525,
+    "min": 0.26512977626270257,
+    "max": 0.36142617663493676
+   },
+   "be_H_R": {
+    "unit": 0.23854844345351994,
+    "min": 0.18717204718712638,
+    "max": 0.2874966858497481
+   },
+   "over_R": {
+    "unit": 1.26640625,
+    "min": 0.633203125,
+    "max": 2.5328125
+   },
+   "cf_L12_D_1.5": {
+    "unit": 4.764417646484375,
+    "min": 4.115342156575521,
+    "max": 6.062568626302084
+   },
+   "cf_L12_R_1.5": {
+    "unit": 5.545241526692709,
+    "min": 4.505754096679688,
+    "max": 7.624216386718752
+   },
+   "cf_H_D_1.5": {
+    "unit": 3.9879528027343754,
+    "min": 3.727109734700521,
+    "max": 4.509638938802084
+   },
+   "cf_H_R_1.5": {
+    "unit": 4.768776682942709,
+    "min": 4.117521674804688,
+    "max": 6.071286699218751
+   },
+   "cf_L12_D_2": {
+    "unit": 3.01543353125,
+    "min": 2.4808900989583336,
+    "max": 4.084520395833334
+   },
+   "cf_L12_R_2": {
+    "unit": 3.3150483645833333,
+    "min": 2.630697515625,
+    "max": 4.683750062500001
+   },
+   "cf_H_D_2": {
+    "unit": 2.2389686875,
+    "min": 2.0926576770833334,
+    "max": 2.5315907083333333
+   },
+   "cf_H_R_2": {
+    "unit": 2.5385835208333334,
+    "min": 2.24246509375,
+    "max": 3.130820375
+   },
+   "cf_L12_D_2.5": {
+    "unit": 2.1541899584960937,
+    "min": 1.6760449792480467,
+    "max": 3.1104799169921877
+   },
+   "cf_L12_R_2.5": {
+    "unit": 2.2168454077148434,
+    "min": 1.707372703857422,
+    "max": 3.235790815429687
+   },
+   "cf_H_D_2.5": {
+    "unit": 1.3777251147460938,
+    "min": 1.2878125573730468,
+    "max": 1.5575502294921875
+   },
+   "cf_H_R_2.5": {
+    "unit": 1.4403805639648437,
+    "min": 1.3191402819824218,
+    "max": 1.6828611279296877
+   },
+   "cf_L12_D_3": {
+    "unit": 1.9601690812988282,
+    "min": 1.494729540649414,
+    "max": 2.8910481625976567
+   },
+   "cf_L12_R_3": {
+    "unit": 1.9694423410644528,
+    "min": 1.4993661705322265,
+    "max": 2.9095946821289065
+   },
+   "cf_H_D_3": {
+    "unit": 1.1837042375488283,
+    "min": 1.1064971187744141,
+    "max": 1.3381184750976565
+   },
+   "cf_H_R_3": {
+    "unit": 1.1929774973144531,
+    "min": 1.1111337486572266,
+    "max": 1.3566649946289062
+   }
+  },
+  "orderings": {
+   "1.5": {
+    "scl2_below_L12_D": 243,
+    "L12_D_below_L12_R": 243,
+    "H_D_below_scl2": 0,
+    "H_R_below_scl2": 0,
+    "H_D_below_L12_D": 243,
+    "combos": 243
+   },
+   "2": {
+    "scl2_below_L12_D": 243,
+    "L12_D_below_L12_R": 243,
+    "H_D_below_scl2": 243,
+    "H_R_below_scl2": 133,
+    "H_D_below_L12_D": 243,
+    "combos": 243
+   },
+   "2.5": {
+    "scl2_below_L12_D": 27,
+    "L12_D_below_L12_R": 243,
+    "H_D_below_scl2": 243,
+    "H_R_below_scl2": 243,
+    "H_D_below_L12_D": 243,
+    "combos": 243
+   },
+   "3": {
+    "scl2_below_L12_D": 9,
+    "L12_D_below_L12_R": 243,
+    "H_D_below_scl2": 243,
+    "H_R_below_scl2": 243,
+    "H_D_below_L12_D": 243,
+    "combos": 243
+   }
+  }
+ }
+}

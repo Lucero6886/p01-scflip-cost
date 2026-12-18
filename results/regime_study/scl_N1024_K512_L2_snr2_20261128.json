@@ -1,0 +1,12 @@
+{
+ "N": 1024,
+ "K": 512,
+ "L": 2,
+ "snr": 2.0,
+ "frames": 150000,
+ "frame_errors": 2784,
+ "fer": 0.01856,
+ "stream": "default_rng([91001, 1024, 1]), batch 1000",
+ "selection": "minimum path metric, no CRC",
+ "elapsed_s": 1986.3
+}

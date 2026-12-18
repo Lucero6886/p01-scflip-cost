@@ -1,0 +1,166 @@
+{
+ "N128": {
+  "test_fer_pooled": 0.06742857142857143,
+  "auc_baseline_min_llr": 0.9631238579750061,
+  "lr": {
+   "test_auc": 0.9733976721763611,
+   "test_auc_per_snr": {
+    "2.0dB": 0.9536,
+    "2.5dB": 0.9742,
+    "3.0dB": 0.9813
+   },
+   "ece_calibrated": 0.1231326088309288,
+   "ece_raw": 0.11475072801113129,
+   "temperature": 1.2030250360821164,
+   "params": 13,
+   "macs_per_frame": 12,
+   "operating_points_test": {
+    "recall_first": {
+     "eta": 0.132123,
+     "activation_rate": 0.3320508599281311,
+     "accuracy": 0.7343300580978394,
+     "precision": 0.20148949325084686,
+     "recall": 0.9922316670417786,
+     "f1": 0.3349597156047821,
+     "fpr": 0.2843172252178192,
+     "fnr": 0.007768361363559961,
+     "missed_failure_rate_abs": 0.000523809518199414,
+     "unnecessary_activation_rate_abs": 0.2651461064815521
+    },
+    "budget_2xfer": {
+     "eta": 0.596886,
+     "activation_rate": 0.13660144805908203,
+     "accuracy": 0.9182557463645935,
+     "precision": 0.4476003646850586,
+     "recall": 0.9067796468734741,
+     "f1": 0.5993515849113464,
+     "fpr": 0.08091454952955246,
+     "fnr": 0.09322033822536469,
+     "missed_failure_rate_abs": 0.006285714451223612,
+     "unnecessary_activation_rate_abs": 0.0754585936665535
+    }
+   }
+  },
+  "mlp": {
+   "test_auc": 0.9738894701004028,
+   "test_auc_per_snr": {
+    "2.0dB": 0.9539,
+    "2.5dB": 0.9747,
+    "3.0dB": 0.9824
+   },
+   "ece_calibrated": 0.1185201033949852,
+   "ece_raw": 0.11259863525629044,
+   "temperature": 1.148698354997035,
+   "params": 113,
+   "macs_per_frame": 104,
+   "operating_points_test": {
+    "recall_first": {
+     "eta": 0.116929,
+     "activation_rate": 0.3317028880119324,
+     "accuracy": 0.7346780896186829,
+     "precision": 0.2017008662223816,
+     "recall": 0.9922316670417786,
+     "f1": 0.33525174856185913,
+     "fpr": 0.2839440703392029,
+     "fnr": 0.007768361363559961,
+     "missed_failure_rate_abs": 0.000523809518199414,
+     "unnecessary_activation_rate_abs": 0.2647981345653534
+    },
+    "budget_2xfer": {
+     "eta": 0.591331,
+     "activation_rate": 0.1372264325618744,
+     "accuracy": 0.917916476726532,
+     "precision": 0.44660282135009766,
+     "recall": 0.9088982939720154,
+     "f1": 0.5989173054695129,
+     "fpr": 0.08143153041601181,
+     "fnr": 0.09110169857740402,
+     "missed_failure_rate_abs": 0.006142857018858194,
+     "unnecessary_activation_rate_abs": 0.07594072073698044
+    }
+   }
+  }
+ },
+ "N1024": {
+  "test_fer_pooled": 0.07195402837299661,
+  "auc_baseline_min_llr": 0.9844209551811218,
+  "lr": {
+   "test_auc": 0.991675078868866,
+   "test_auc_per_snr": {
+    "1.5dB": 0.9769,
+    "2.0dB": 0.9868,
+    "2.5dB": 0.9953
+   },
+   "ece_calibrated": 0.06409242749214172,
+   "ece_raw": 0.06409242749214172,
+   "temperature": 1.0,
+   "params": 13,
+   "macs_per_frame": 12,
+   "operating_points_test": {
+    "recall_first": {
+     "eta": 0.172434,
+     "activation_rate": 0.18138191103935242,
+     "accuracy": 0.8891927599906921,
+     "precision": 0.3928968012332916,
+     "recall": 0.9904153347015381,
+     "f1": 0.5626077055931091,
+     "fpr": 0.1186552494764328,
+     "fnr": 0.00958466436713934,
+     "missed_failure_rate_abs": 0.0006896552513353527,
+     "unnecessary_activation_rate_abs": 0.11011753231287003
+    },
+    "budget_2xfer": {
+     "eta": 0.357547,
+     "activation_rate": 0.13936616480350494,
+     "accuracy": 0.9290629625320435,
+     "precision": 0.5036486387252808,
+     "recall": 0.9755058288574219,
+     "f1": 0.6643149256706238,
+     "fpr": 0.07453788071870804,
+     "fnr": 0.024494143202900887,
+     "missed_failure_rate_abs": 0.0017624521860852838,
+     "unnecessary_activation_rate_abs": 0.06917458772659302
+    }
+   }
+  },
+  "mlp": {
+   "test_auc": 0.9916242361068726,
+   "test_auc_per_snr": {
+    "1.5dB": 0.9751,
+    "2.0dB": 0.9867,
+    "2.5dB": 0.9955
+   },
+   "ece_calibrated": 0.05960502102971077,
+   "ece_raw": 0.05960502102971077,
+   "temperature": 1.0,
+   "params": 113,
+   "macs_per_frame": 104,
+   "operating_points_test": {
+    "recall_first": {
+     "eta": 0.147144,
+     "activation_rate": 0.1905074566602707,
+     "accuracy": 0.8802204728126526,
+     "precision": 0.3744787871837616,
+     "recall": 0.99148029088974,
+     "f1": 0.5436302423477173,
+     "fpr": 0.12840574979782104,
+     "fnr": 0.008519701659679413,
+     "missed_failure_rate_abs": 0.0006130268448032439,
+     "unnecessary_activation_rate_abs": 0.11916644871234894
+    },
+    "budget_2xfer": {
+     "eta": 0.342185,
+     "activation_rate": 0.14107243716716766,
+     "accuracy": 0.9275099635124207,
+     "precision": 0.4981001615524292,
+     "recall": 0.9765708446502686,
+     "f1": 0.6597133874893188,
+     "fpr": 0.07629388570785522,
+     "fnr": 0.023429179564118385,
+     "missed_failure_rate_abs": 0.0016858238959684968,
+     "unnecessary_activation_rate_abs": 0.07080423831939697
+    }
+   }
+  }
+ }
+}

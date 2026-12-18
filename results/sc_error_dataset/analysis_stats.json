@@ -1,0 +1,11 @@
+{
+ "consistency_check": "PASS (train+val, e ≡ u_hat⊕u_true, mask llr khớp)",
+ "auroc[min_abs_dec_llr]_N128@2.5dB": 0.9602,
+ "auroc[min_abs_dec_llr]_N1024@2.0dB": 0.97,
+ "auroc[n_low_tau1]_N128@2.5dB": 0.9053,
+ "auroc[n_low_tau1]_N1024@2.0dB": 0.9408,
+ "bit_err_top8_share_N128": 0.2219,
+ "first_err_top8_share_N128": 0.8291,
+ "bit_err_top8_share_N1024": 0.0367,
+ "first_err_top8_share_N1024": 0.3016
+}

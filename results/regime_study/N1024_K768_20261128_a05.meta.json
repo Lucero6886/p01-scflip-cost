@@ -1,0 +1,40 @@
+{
+ "purpose": "T = 1…8 with six-class error budget, alpha-tuned DSCF and per-frame outcomes (EXP-021)",
+ "N": 1024,
+ "K": 768,
+ "seed": 91001,
+ "schema_version": "regime-study-1",
+ "env": {
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "points": {
+  "3": {
+   "snr": 3.0,
+   "idx": 1,
+   "frames": 100000,
+   "activation_rate": 0.40391,
+   "frame_errors_sc": 10951,
+   "design_ebn0_db": 3.0,
+   "gate": {
+    "platt_a": 1.0361397642583745,
+    "platt_b": -2.1623897433023567,
+    "eta": 0.008597
+   },
+   "alpha_tuned": 0.5,
+   "floor": 3235,
+   "err_miss": 127,
+   "err_multi": 1636,
+   "err_ml0": 1472,
+   "activated_sc_wrong": 10824,
+   "pm_identity": {
+    "max_abs_dev": 8.555251270081499e-06,
+    "argmin_disagreements": 0,
+    "checked": 121173
+   },
+   "ml_type_violations": 0,
+   "elapsed_s": 478.8,
+   "alpha_override": true
+  }
+ }
+}

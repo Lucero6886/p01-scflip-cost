@@ -1,0 +1,93 @@
+{
+ "purpose": "EXP-024 P1: independent training replica of gate and ranker, (1024,512)",
+ "rep": 1,
+ "tag": "20261201",
+ "design_ebn0_db": 2.0,
+ "train_snrs": [
+  1.5,
+  2.0,
+  2.5
+ ],
+ "train_frames": [
+  8400,
+  17500,
+  35000
+ ],
+ "val_frames": [
+  1800,
+  3750,
+  7500
+ ],
+ "seeds": {
+  "train": [
+   43001,
+   1024,
+   512,
+   1
+  ],
+  "val": [
+   43002,
+   1024,
+   512,
+   1
+  ],
+  "init_and_shuffle": 1001,
+  "test": 91001
+ },
+ "train_error_frames": [
+  2526,
+  1231,
+  396
+ ],
+ "val_error_frames": [
+  551,
+  271,
+  105
+ ],
+ "pos_weight": 13.664098242234529,
+ "gate_hyper": {
+  "optimizer": "Adam",
+  "lr": 0.05,
+  "epochs": 300,
+  "batch": 8192,
+  "loss": "class-weighted binary cross-entropy"
+ },
+ "platt_a": 1.0864016757569444,
+ "platt_b": -2.644677442808656,
+ "eta": 0.007867,
+ "val_activation": 0.1960919540229885,
+ "val_recall": 0.9902912621359223,
+ "alpha_tuned": 0.5,
+ "alpha_validation_table": {
+  "0.1": 0.12363834422657952,
+  "0.2": 0.3556644880174292,
+  "0.3": 0.5808823529411765,
+  "0.4": 0.7007080610021786,
+  "0.5": 0.7423747276688454,
+  "0.7": 0.7380174291938999,
+  "1.0": 0.6827342047930283,
+  "1.5": 0.6162854030501089,
+  "2.0": 0.5729847494553377
+ },
+ "ranker_hyper": {
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "epochs": 60,
+  "batch": 512,
+  "loss": "softmax cross-entropy over the 32 candidates",
+  "hidden": 24,
+  "features": 10
+ },
+ "gated_train_error_frames": 4118,
+ "ranker_train_frames": 4076,
+ "dropped_first_error_outside_pool": 42,
+ "pool_recall_train": 0.9898008742107819,
+ "pool_recall_val": 0.9891067538126361,
+ "gated_val_error_frames": 918,
+ "protocol_sha256": "0c6d6d2e34bdbbaa150c212194149d441ddee87b806c1c64a89ab15e73e7b2bb",
+ "env": {
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "elapsed_s": 22.5
+}

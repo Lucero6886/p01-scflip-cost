@@ -1,0 +1,51 @@
+{
+ "N": 1024,
+ "K": 512,
+ "C": 32,
+ "n_dscf": 8,
+ "alpha": 0.3,
+ "arch": "plain-SC (no CRC), candidates = top-(C-8)|L| U top-8 DSCF",
+ "features": "8 v1 + log1p(M_DSCF) + rank_DSCF/K (10)",
+ "train_error_frames_total": 4176,
+ "train_after_gate": 4116,
+ "gate": {
+  "platt_a": 1.107529219015887,
+  "platt_b": -2.5436198200182853,
+  "eta": 0.013718
+ },
+ "params": 289,
+ "macs_per_inference": 8448,
+ "candidate_ceiling_val": {
+  "c16": 0.8865096359743041,
+  "c32_union": 0.9914346895074947
+ },
+ "coverage_val_all_error_frames": {
+  "minllr": {
+   "top1": 0.26552462526766596,
+   "top2": 0.3961456102783726,
+   "top4": 0.5802997858672377,
+   "top8": 0.7430406852248393
+  },
+  "dscf": {
+   "top1": 0.4057815845824411,
+   "top2": 0.5364025695931478,
+   "top4": 0.6670235546038544,
+   "top8": 0.7762312633832976
+  },
+  "nn_v1b": {
+   "top1": 0.4657387580299786,
+   "top2": 0.645610278372591,
+   "top4": 0.7698072805139187,
+   "top8": 0.8640256959314775
+  },
+  "nn_v2": {
+   "top1": 0.6038543897216274,
+   "top2": 0.7591006423982869,
+   "top4": 0.8854389721627409,
+   "top8": 0.9582441113490364
+  }
+ },
+ "gradcheck": 2.8202698258970223e-08,
+ "train_time_s": 5.6,
+ "trained_on": "error frames passing deployment gate (recall>=0.99)"
+}

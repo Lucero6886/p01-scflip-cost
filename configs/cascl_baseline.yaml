@@ -1,0 +1,59 @@
+# =============================================================================
+# CA-SCL SOFTWARE BASELINE (CRC-aided SCL — baseline tham chiếu mạnh)
+# =============================================================================
+#     python3 scripts/run_cascl_baseline.py --config configs/cascl_baseline.yaml
+# Đặt trên hợp đồng mốc v0.1 (construction GA, kênh, seed protocol). Chưa tối
+# ưu phần cứng; không 5G NR đầy đủ (CRC học thuật, không interleaver/rate match).
+
+version: v0.3-cascl-baseline-rc
+references: [v0.1-sc-baseline, v0.2-scl-baseline-rc]
+
+# ------------------------- KẾ TOÁN BIT (tường minh) -------------------------
+# K_msg   : số bit thông tin THẬT (message) — BER/FER tính trên các bit này.
+# K_crc   : số bit CRC (bậc đa thức).
+# K_total : K_msg + K_crc = số VỊ TRÍ THÔNG TIN trên mã polar
+#           (information set của construction chứa đúng K_total chỉ số;
+#            khung: u[info_set] = [msg || crc(msg)] theo chỉ số tăng dần).
+# Năng lượng: Eb quy trên bit THẬT => R_data = K_msg/N; CRC là overhead
+#           (trả giá cả năng lượng lẫn việc chiếm thêm kênh yếu hơn).
+#           => So sánh với SC/SCL trên CÙNG trục Eb/N0-per-data-bit là công bằng
+#           hệ thống; polar code của CA-SCL mang K_total vị trí (mã khác).
+
+crc:
+  supported: { crc4: "CRC-4-ITU (D^4+D+1, 0x13)", crc8: "CRC-8 I.432.1 (D^8+D^2+D+1, 0x107)" }
+  primary: crc8              # dùng cho chiến dịch; crc4 hỗ trợ qua --crc crc4
+
+selection_rule: "SCL decode -> list candidates -> CRC check từng candidate ->
+  có candidate pass: chọn PATH METRIC TỐT NHẤT trong nhóm pass;
+  không candidate nào pass: chọn path metric tốt nhất toàn cục
+  (fallback min-PM đúng — F3 đã sửa bằng np.where, có test riêng)."
+
+configs:
+  - { N: 128,  K_msg: 64,  K_crc: 8, K_total: 72 }
+  - { N: 1024, K_msg: 512, K_crc: 8, K_total: 520 }
+
+list_sizes: [4, 8]           # L=4 chính; L=8 optional — bật sẵn
+
+campaign:
+  n128:
+    ebn0_grid_db: [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0]
+    stopping: { target_frame_errors: 150, max_frames: 400000 }
+    batch: 1024
+  n1024:
+    ebn0_grid_db: [1.0, 1.5, 2.0, 2.5]
+    stopping:
+      L4: { target_frame_errors: 100, max_frames: 16000 }
+      L8: { target_frame_errors: 100, max_frames: 8000 }
+    batch: { L4: 512, L8: 256 }
+  note: "Điểm chạm trần với FE<100 gắn cờ low_stat, marker rỗng, không công bố."
+
+seed_protocol: { seed: 20260724, rng: "default_rng([seed, point_index])" }
+
+comparison_figure:
+  file: figures/baseline_comparison.png
+  series: [SC (mốc v0.1), SCL L=2, SCL L=4, CA-SCL L=4 (CRC-8), CA-SCL L=8 (CRC-8)]
+  sources: [results/sc_baseline/, results/scl_baseline/, results/cascl_baseline/]
+
+outputs:
+  results: "results/cascl_baseline/cascl_N{N}_Kmsg{K_msg}_{crc}_L{L}.csv (+ meta, summary + SHA-256)"
+  metrics: "BER/FER trên K_msg + CI CP95 (FER) + crc_fallback_rate + frames/s + ops giải tích"

@@ -1,0 +1,27 @@
+{
+ "purpose": "EXP-024 (post hoc, validation data only): per-SNR validation optimum of the DSCF alpha",
+ "rep": 0,
+ "tag": "20261201",
+ "by_snr": {
+  "1.5": {
+   "best_alpha": 0.7,
+   "gated_error_frames": 516
+  },
+  "2": {
+   "best_alpha": 0.5,
+   "gated_error_frames": 315
+  },
+  "2.5": {
+   "best_alpha": 0.3,
+   "gated_error_frames": 94
+  },
+  "3": {
+   "best_alpha": 0.3,
+   "gated_error_frames": 184,
+   "source": "EXP-023 prepare (validation stream [41002, 1024, 3])"
+  }
+ },
+ "source": "regime_study/alpha_validation_by_snr_N1024_K512_20261128.json + gate_control/prepare_N1024_K512_20261129.json",
+ "protocol_sha256": "0c6d6d2e34bdbbaa150c212194149d441ddee87b806c1c64a89ab15e73e7b2bb",
+ "elapsed_s": 0.0
+}

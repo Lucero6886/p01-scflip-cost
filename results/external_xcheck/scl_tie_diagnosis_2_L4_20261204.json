@@ -1,0 +1,36 @@
+{
+ "purpose": "EXP-025: cause of the argmin disagreements of the exact-kernel SCL decoder (three arithmetic variants of one algorithm)",
+ "point": "2_L4",
+ "snr": 2.0,
+ "L": 4,
+ "frames": 5000,
+ "stream": "default_rng([91001, 1024, grid index]), as scl_xcheck.frames_of",
+ "variants": {
+  "f32_f32": {
+   "argmin_disagreements": 0,
+   "max_abs_dev": 0.00021830201148986816,
+   "frame_errors": 63,
+   "smallest_pm_gap": 0.010406494140625
+  },
+  "f32_f64": {
+   "argmin_disagreements": 0,
+   "max_abs_dev": 3.781547661674267e-06,
+   "frame_errors": 63,
+   "smallest_pm_gap": 0.010307252606480688
+  },
+  "f64_f64": {
+   "argmin_disagreements": 0,
+   "max_abs_dev": 6.821210263296962e-13,
+   "frame_errors": 63,
+   "smallest_pm_gap": 0.010308131575698098
+  }
+ },
+ "comparisons": {
+  "selected_word_differs_f32f32_vs_f64f64": 0,
+  "surviving_set_differs_f32f32_vs_f64f64": 0,
+  "selected_word_differs_f32f32_vs_f32f64": 0
+ },
+ "disagreeing_frames_f32_f32": [],
+ "elapsed_s": 209.8,
+ "classification": "MEASURED"
+}

@@ -1,0 +1,75 @@
+{
+ "purpose": "SC pass of polarlib vs independent implementation on identical LLRs (EXP-020)",
+ "external": {
+  "name": "py-polar-codes",
+  "version": "1.2.2",
+  "licence": "MIT",
+  "url": "https://github.com/mcba1n/polar-codes",
+  "decoder": "polarcodes.SCD.SCD"
+ },
+ "code": {
+  "N": 1024,
+  "K": 512,
+  "construction": "GA, design Eb/N0 = 2.0 dB",
+  "crc": "none"
+ },
+ "index_map": "external position j ↔ polarlib position bitrev(j)",
+ "not_checked": [
+  "construction",
+  "channel",
+  "encoder",
+  "forced-bit re-decodes",
+  "path metric",
+  "SCL"
+ ],
+ "env": {
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "points": {
+  "1.5": {
+   "frames": 1000,
+   "stream": "default_rng([91001, 1024, 0]), first batch",
+   "sc_frame_errors": 319,
+   "decision_bits_compared": 1024000,
+   "decision_bit_mismatches": 0,
+   "frames_with_any_mismatch": 0,
+   "max_abs_decision_llr_diff": 0.0003499849699437618,
+   "max_rel_decision_llr_diff": 2.04429558881003e-06,
+   "elapsed_s": 18.9
+  },
+  "2": {
+   "frames": 1000,
+   "stream": "default_rng([91001, 1024, 1]), first batch",
+   "sc_frame_errors": 78,
+   "decision_bits_compared": 1024000,
+   "decision_bit_mismatches": 0,
+   "frames_with_any_mismatch": 0,
+   "max_abs_decision_llr_diff": 0.00032174517400562763,
+   "max_rel_decision_llr_diff": 2.784553276291568e-06,
+   "elapsed_s": 20.1
+  },
+  "2.5": {
+   "frames": 1000,
+   "stream": "default_rng([91001, 1024, 2]), first batch",
+   "sc_frame_errors": 10,
+   "decision_bits_compared": 1024000,
+   "decision_bit_mismatches": 0,
+   "frames_with_any_mismatch": 0,
+   "max_abs_decision_llr_diff": 0.0003519440069794655,
+   "max_rel_decision_llr_diff": 1.5504728444284322e-06,
+   "elapsed_s": 19.5
+  },
+  "3": {
+   "frames": 1000,
+   "stream": "default_rng([91001, 1024, 3]), first batch",
+   "sc_frame_errors": 2,
+   "decision_bits_compared": 1024000,
+   "decision_bit_mismatches": 0,
+   "frames_with_any_mismatch": 0,
+   "max_abs_decision_llr_diff": 0.0006285570561885834,
+   "max_rel_decision_llr_diff": 1.6566055425215609e-06,
+   "elapsed_s": 18.8
+  }
+ }
+}

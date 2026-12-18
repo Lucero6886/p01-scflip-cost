@@ -1,0 +1,83 @@
+{
+ "purpose": "annotation 15 of review round 5: Platt scaling and the set of activated frames",
+ "N": 1024,
+ "K": 512,
+ "snrs": [
+  1.5,
+  2.0,
+  2.5
+ ],
+ "tag": "20261218",
+ "platt_fit_weights": "inverse stored fraction of the correct frames (sample_weight of the stored validation frames); eval_selective_v2.prep_detector",
+ "platt_refit": {
+  "a": 1.1075292190158872,
+  "b": -2.5436198200182853,
+  "eta": 0.013718,
+  "val_weighted_activation": 0.18661253154277802
+ },
+ "platt_stored": {
+  "a": 1.107529219015887,
+  "b": -2.5436198200182853,
+  "eta": 0.013718
+ },
+ "refit_equals_stored": {
+  "a": true,
+  "b": true,
+  "eta": true
+ },
+ "threshold_on_raw_logit": {
+  "from_platt_and_eta": -1.5634925281802545,
+  "from_99pct_rule_on_raw_logits": -1.5635255547058053,
+  "val_logits_strictly_between": 0
+ },
+ "comparison": [
+  {
+   "split": "val",
+   "stored_frames": 5293,
+   "sc_failures": 934,
+   "stored_correct_frames": 4359,
+   "weight_sum": 13050.0,
+   "activated_platt": 1806,
+   "activated_raw_logit": 1806,
+   "frames_decided_differently": 0,
+   "weight_decided_differently": 0.0,
+   "failures_decided_differently": 0,
+   "weighted_activation_platt": 0.18661253154277802,
+   "weighted_activation_raw_logit": 0.18661253154277802,
+   "recall_platt": 0.9903640151023865,
+   "recall_raw_logit": 0.9903640151023865
+  },
+  {
+   "split": "test",
+   "stored_frames": 5272,
+   "sc_failures": 939,
+   "stored_correct_frames": 4333,
+   "weight_sum": 13049.9990234375,
+   "activated_platt": 1766,
+   "activated_raw_logit": 1766,
+   "frames_decided_differently": 0,
+   "weight_decided_differently": 0.0,
+   "failures_decided_differently": 0,
+   "weighted_activation_platt": 0.18121634423732758,
+   "weighted_activation_raw_logit": 0.18121634423732758,
+   "recall_platt": 0.9904153347015381,
+   "recall_raw_logit": 0.9904153347015381
+  }
+ ],
+ "platt_slopes": {
+  "selective_v2/selective_sweep.meta.json N1024 (gate of the paper)": 1.107529219015887,
+  "review_checks/models/rep1/gate.json": 1.0864016757569444,
+  "review_checks/models/rep2/gate.json": 1.0368360677821473,
+  "review_checks/models/rep3/gate.json": 1.1553002107861843,
+  "regime_study/models/N1024_K256/gate.json": 1.22156192285994,
+  "regime_study/models/N1024_K768/gate.json": 1.0361397642583745,
+  "regime_study/models/N512_K256/gate.json": 1.0877653247669479
+ },
+ "all_slopes_positive": true,
+ "min_slope": 1.0361397642583745,
+ "max_slope": 1.22156192285994,
+ "env": {
+  "python": "3.10.12",
+  "numpy": "2.2.6"
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "purpose": "EXP-024 P6 summary: SCL cross-check",
+ "external_minsum": {
+  "frames": 10000,
+  "bits": 10240000,
+  "frames_with_any_mismatch": 0,
+  "bit_mismatches": 0,
+  "runs": [
+   {
+    "snr": 1.5,
+    "L": 2,
+    "frames": 2000,
+    "mismatching": 0
+   },
+   {
+    "snr": 2.0,
+    "L": 2,
+    "frames": 3000,
+    "mismatching": 0
+   },
+   {
+    "snr": 2.5,
+    "L": 2,
+    "frames": 2000,
+    "mismatching": 0
+   },
+   {
+    "snr": 3.0,
+    "L": 2,
+    "frames": 1000,
+    "mismatching": 0
+   },
+   {
+    "snr": 1.5,
+    "L": 4,
+    "frames": 1000,
+    "mismatching": 0
+   },
+   {
+    "snr": 2.0,
+    "L": 4,
+    "frames": 1000,
+    "mismatching": 0
+   }
+  ]
+ },
+ "exact_identity": {
+  "paths": 140000,
+  "frames": 60000,
+  "max_abs_dev": 0.00032007694244384766,
+  "argmin_disagreements": 2
+ },
+ "selftest": "SELFTEST OK",
+ "not_checked_externally": "exact-boxplus kernel inside SCL (the external library implements min-sum only)"
+}

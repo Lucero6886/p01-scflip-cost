@@ -1,0 +1,117 @@
+{
+ "purpose": "T = 1…8 with six-class error budget, alpha-tuned DSCF and per-frame outcomes (EXP-021)",
+ "N": 1024,
+ "K": 256,
+ "seed": 91001,
+ "schema_version": "regime-study-1",
+ "env": {
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "points": {
+  "1": {
+   "snr": 1.0,
+   "idx": 0,
+   "frames": 30000,
+   "activation_rate": 0.5167333333333334,
+   "frame_errors_sc": 5952,
+   "design_ebn0_db": 1.5,
+   "gate": {
+    "platt_a": 1.22156192285994,
+    "platt_b": -3.2045522358774834,
+    "eta": 0.004679
+   },
+   "alpha_tuned": 0.5,
+   "floor": 1792,
+   "err_miss": 48,
+   "err_multi": 1311,
+   "err_ml0": 433,
+   "activated_sc_wrong": 5904,
+   "pm_identity": {
+    "max_abs_dev": 8.103513209789526e-06,
+    "argmin_disagreements": 0,
+    "checked": 62008
+   },
+   "ml_type_violations": 0,
+   "elapsed_s": 152.9
+  },
+  "1.5": {
+   "snr": 1.5,
+   "idx": 1,
+   "frames": 100000,
+   "activation_rate": 0.21486,
+   "frame_errors_sc": 5824,
+   "design_ebn0_db": 1.5,
+   "gate": {
+    "platt_a": 1.22156192285994,
+    "platt_b": -3.2045522358774834,
+    "eta": 0.004679
+   },
+   "alpha_tuned": 0.5,
+   "floor": 1276,
+   "err_miss": 87,
+   "err_multi": 598,
+   "err_ml0": 591,
+   "activated_sc_wrong": 5737,
+   "pm_identity": {
+    "max_abs_dev": 8.74895874858339e-06,
+    "argmin_disagreements": 0,
+    "checked": 85944
+   },
+   "ml_type_violations": 0,
+   "elapsed_s": 269.3
+  },
+  "2": {
+   "snr": 2.0,
+   "idx": 2,
+   "frames": 150000,
+   "activation_rate": 0.06004,
+   "frame_errors_sc": 1944,
+   "design_ebn0_db": 1.5,
+   "gate": {
+    "platt_a": 1.22156192285994,
+    "platt_b": -3.2045522358774834,
+    "eta": 0.004679
+   },
+   "alpha_tuned": 0.5,
+   "floor": 376,
+   "err_miss": 43,
+   "err_multi": 84,
+   "err_ml0": 249,
+   "activated_sc_wrong": 1901,
+   "pm_identity": {
+    "max_abs_dev": 8.515399827047077e-06,
+    "argmin_disagreements": 0,
+    "checked": 36024
+   },
+   "ml_type_violations": 0,
+   "elapsed_s": 260.1
+  },
+  "2.5": {
+   "snr": 2.5,
+   "idx": 3,
+   "frames": 300000,
+   "activation_rate": 0.01285,
+   "frame_errors_sc": 627,
+   "design_ebn0_db": 1.5,
+   "gate": {
+    "platt_a": 1.22156192285994,
+    "platt_b": -3.2045522358774834,
+    "eta": 0.004679
+   },
+   "alpha_tuned": 0.5,
+   "floor": 144,
+   "err_miss": 21,
+   "err_multi": 10,
+   "err_ml0": 113,
+   "activated_sc_wrong": 606,
+   "pm_identity": {
+    "max_abs_dev": 6.30330839612725e-06,
+    "argmin_disagreements": 0,
+    "checked": 15420
+   },
+   "ml_type_violations": 0,
+   "elapsed_s": 529.9
+  }
+ }
+}

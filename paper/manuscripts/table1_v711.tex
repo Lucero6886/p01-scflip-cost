@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{FER at the operating points of $(1024,512)$ with $T=4$ on the development stream, in the unit of each row. $a$: activation rate. $\mathcal D_{\mathrm s}$: $\alpha$ per SNR ($0.7$, $0.5$, $0.3$, $0.3$). All other parameters are the same at all SNRs. SCL-$L$: without CRC. $^\dagger$First $50\,000$ frames. N/A: not simulated.}
+\label{tab:points}
+\footnotesize\setlength{\tabcolsep}{1.9pt}
+\begin{tabular}{@{}l r c r c rrr c r rr@{}}
+\toprule
+SNR & Frames & & & \multicolumn{4}{c}{Logistic gate} & \multicolumn{2}{c}{Gate $\mathcal H$} & \multicolumn{2}{c}{SCL-$L$} \\
+\cmidrule(lr){5-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}
+(dB) & ($10^3$) & Unit & SC & $a$ & $\mathcal D_{0.3}$ & $\mathcal D_{\mathrm s}$ & $\mathcal R$ & $a$ & $\mathcal D_{\mathrm s}$ & $L{=}2$ & $L{=}4$ \\
+\midrule
+1.5 & 30 & $10^{-1}$ & 2.94 & 0.617 & 1.93 & 1.39 & 1.31 & 0.693 & 1.39 & 1.16 & 0.68 \\
+2.0 & 150 & $10^{-2}$ & 7.28 & 0.237 & 2.28 & 1.98 & 1.97 & 0.254 & 1.97 & 1.86 & 1.09$^{\dagger}$ \\
+2.5 & 200 & $10^{-3}$ & 11.9 & 0.049 & 2.66 & 2.66 & 2.89 & 0.048 & 2.69 & 2.74 & N/A \\
+3.0 & 400 & $10^{-4}$ & 15.8 & 0.007 & 3.90 & 3.90 & 4.03 & 0.007 & 3.95 & 3.90 & N/A \\
+\bottomrule
+\end{tabular}
+\end{table}

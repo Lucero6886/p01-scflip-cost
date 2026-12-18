@@ -1,0 +1,15 @@
+{
+ "results/failure_detector/lr_N1024.npz": "f9d2ad0aae8732fbcb7b75e75e22f45fb57ff1798c7d0e79366337f0276eb55a",
+ "results/selective_v2/selective_sweep.meta.json": "86fe7c677f8ea18d462ae7bb96d893d576dd2bcec1fb3620d601e2bc1c6e9f58",
+ "results/models/corrector_v2_N1024.npz": "faba03186d3c0347eeb4f0254f31381f6b11707aafe964da97c2ffb6a3f721d9",
+ "results/review_checks/models/rep0/alpha_by_snr.json": "731f347c32d6237f6aceb853efefa3b2e3274e6568d6242f9c8c8c5aef3b1414",
+ "results/gate_control/prepare_N1024_K512_20261129.json": "2befbc68744331b611235255ede935bd54a330748b9a11823b20c55ecfcf328e",
+ "scripts/review_checks.py": "e97b83ccc0c93d7e6cb435ac798a047326acfcecade8881523d818429a52e18a",
+ "scripts/cost_unit_weight.py": "65920cb80cf76734f1bcef57ae2c34f3dbb49671d2ace678af359fdf15f365cc",
+ "code/polarlib/sc.py": "84d9b809169b01d3886f39da2bf21aae04b34b05aa46615579c2af105630c2de",
+ "code/polarlib/features.py": "154306289236f9b75d9ac59927fe98b3385c87628dc7f0cb62aa536a42214ae1",
+ "code/polarlib/flip_metrics.py": "79d8ad76d91f39eb22d6c8f1523ec2b47765ed60b93a38e87fe9662fafd788b9",
+ "code/polarlib/mlp.py": "a80d2d277d6dbe53ddff0435470d0da8c2b052a012c51cf5a15e7d1aa63517e6",
+ "code/polarlib/channel.py": "79ef077654c40bf4c2bbd0d496a2721ba5ba9b0a637207787759496a2e3bea60",
+ "code/polarlib/construction.py": "4a2d12cf264751d3fb205ab7f2e451287f95bac1538eed39d77770f084c0349f"
+}

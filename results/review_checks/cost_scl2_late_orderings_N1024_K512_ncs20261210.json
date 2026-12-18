@@ -1,0 +1,160 @@
+{
+ "purpose": "EXP-025b: orderings of the gated decoders and SCL-2 for both SCL-2 counts, 243 weightings, activation rates of Table I (T = 4)",
+ "classification": "DERIVED - normalized operation count; a formula, not a measurement; not area, energy or latency",
+ "N": 1024,
+ "K": 512,
+ "T": 4,
+ "combos": 243,
+ "activation": {
+  "1.5": {
+   "L12": 0.6165666666666667,
+   "H": 0.6932333333333334
+  },
+  "2": {
+   "L12": 0.23658666666666667,
+   "H": 0.2544866666666667
+  },
+  "2.5": {
+   "L12": 0.049475,
+   "H": 0.04789
+  },
+  "3": {
+   "L12": 0.0073225,
+   "H": 0.0069575
+  }
+ },
+ "unit": {
+  "scl2": 2.55009765625,
+  "scl2_late": 2.36220703125,
+  "1.5": {
+   "L12_D": 4.764417646484375,
+   "L12_R": 5.545241526692709,
+   "H_D": 4.340836591796875,
+   "H_R": 5.34148912109375
+  },
+  "2": {
+   "L12_D": 3.01543353125,
+   "L12_R": 3.3150483645833333,
+   "H_D": 2.3213593808593753,
+   "H_R": 2.6886999492187504
+  },
+  "2.5": {
+   "L12_D": 2.1541899584960937,
+   "L12_R": 2.2168454077148434,
+   "H_D": 1.3704296259765625,
+   "H_R": 1.439556783203125
+  },
+  "3": {
+   "L12_D": 1.9601690812988282,
+   "L12_R": 1.9694423410644528,
+   "H_D": 1.1820242038574218,
+   "H_R": 1.1920670561523437
+  },
+  "breakeven_late": {
+   "L12_D": 0.09466827912502918,
+   "L12_R": 0.0742416931498644,
+   "H_D": 0.26336112702352926,
+   "H_R": 0.200487773363052
+  }
+ },
+ "orderings": {
+  "1.5": {
+   "scl2": {
+    "scl2_below_L12_D": 243,
+    "scl2_below_L12_R": 243,
+    "H_D_below_scl2": 0,
+    "H_R_below_scl2": 0,
+    "L12_D_below_scl2": 0,
+    "L12_R_below_scl2": 0
+   },
+   "scl2_late": {
+    "scl2_below_L12_D": 243,
+    "scl2_below_L12_R": 243,
+    "H_D_below_scl2": 0,
+    "H_R_below_scl2": 0,
+    "L12_D_below_scl2": 0,
+    "L12_R_below_scl2": 0
+   }
+  },
+  "2": {
+   "scl2": {
+    "scl2_below_L12_D": 243,
+    "scl2_below_L12_R": 243,
+    "H_D_below_scl2": 243,
+    "H_R_below_scl2": 36,
+    "L12_D_below_scl2": 0,
+    "L12_R_below_scl2": 0
+   },
+   "scl2_late": {
+    "scl2_below_L12_D": 243,
+    "scl2_below_L12_R": 243,
+    "H_D_below_scl2": 168,
+    "H_R_below_scl2": 0,
+    "L12_D_below_scl2": 0,
+    "L12_R_below_scl2": 0
+   }
+  },
+  "2.5": {
+   "scl2": {
+    "scl2_below_L12_D": 27,
+    "scl2_below_L12_R": 51,
+    "H_D_below_scl2": 243,
+    "H_R_below_scl2": 243,
+    "L12_D_below_scl2": 216,
+    "L12_R_below_scl2": 192
+   },
+   "scl2_late": {
+    "scl2_below_L12_D": 75,
+    "scl2_below_L12_R": 96,
+    "H_D_below_scl2": 243,
+    "H_R_below_scl2": 243,
+    "L12_D_below_scl2": 168,
+    "L12_R_below_scl2": 147
+   }
+  },
+  "3": {
+   "scl2": {
+    "scl2_below_L12_D": 9,
+    "scl2_below_L12_R": 12,
+    "H_D_below_scl2": 243,
+    "H_R_below_scl2": 243,
+    "L12_D_below_scl2": 234,
+    "L12_R_below_scl2": 231
+   },
+   "scl2_late": {
+    "scl2_below_L12_D": 24,
+    "scl2_below_L12_R": 27,
+    "H_D_below_scl2": 243,
+    "H_R_below_scl2": 243,
+    "L12_D_below_scl2": 219,
+    "L12_R_below_scl2": 216
+   }
+  }
+ },
+ "breakeven_late_range": {
+  "L12_D": {
+   "min": -0.05184937707462176,
+   "max": 0.18602125900319777
+  },
+  "L12_R": {
+   "min": -0.03330287549667043,
+   "max": 0.1647389919628757
+  },
+  "H_D": {
+   "min": 0.22504261149107857,
+   "max": 0.321115217583107
+  },
+  "H_R": {
+   "min": 0.1549241383407722,
+   "max": 0.24452622856588307
+  }
+ },
+ "scl2_late_range": {
+  "min": 2.093603515625,
+  "max": 2.8994140625
+ },
+ "H_D_minus_scl2_late_at_2dB": {
+  "min": -0.33186418912760374,
+  "max": 0.13327172981770863
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "purpose": "EXP-026: ranker of P01 retrained for ONE SNR; gate = frozen logistic gate of the paper (copied, not retrained)",
+ "rep": 22,
+ "run": 1,
+ "snr_index": 1,
+ "train_snr_db": 2.0,
+ "tag": "20261206",
+ "seeds": {
+  "train": [
+   44001,
+   1024,
+   512,
+   1,
+   1
+  ],
+  "init_and_shuffle": 1111,
+  "test": 91001
+ },
+ "batch_frames": 2000,
+ "target_labelled": 4087,
+ "train_frames": 58000,
+ "train_error_frames": 4260,
+ "gated_train_error_frames": 4190,
+ "ranker_train_frames": 4182,
+ "dropped_first_error_outside_pool": 8,
+ "pool_recall_train": 0.9980906921241051,
+ "platt_a": 1.107529219015887,
+ "platt_b": -2.5436198200182853,
+ "eta": 0.013718,
+ "alpha_tuned": 0.5,
+ "ranker_hyper": {
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "epochs": 60,
+  "batch": 512,
+  "loss": "softmax cross-entropy over the 32 candidates",
+  "hidden": 24,
+  "features": 10
+ },
+ "protocol_sha256": "7d086f6455c364f07a88fc38f3ffa1c814f620bddad11c07c05324c3fe08f0d2",
+ "env": {
+  "python": "3.13.18",
+  "numpy": "2.4.4"
+ },
+ "elapsed_s": 19.1
+}

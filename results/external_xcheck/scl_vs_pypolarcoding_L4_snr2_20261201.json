@@ -1,0 +1,43 @@
+{
+ "purpose": "SCL of polarlib (min-sum mode) vs an independent implementation on identical channel LLRs (EXP-024 P6a)",
+ "external": {
+  "name": "python-polar-coding",
+  "version": "0.0.1",
+  "licence": "MIT",
+  "url": "https://github.com/fr0mhell/python-polar-coding",
+  "decoder": "python_polar_coding.polar_codes.sc_list.decoder.SCListDecoder",
+  "kernels": "min-sum f, approximate path metric, float64"
+ },
+ "ours": {
+  "decoder": "polarlib.scl.SCLDecoder(mode='minsum')",
+  "arithmetic": "float32"
+ },
+ "code": {
+  "N": 1024,
+  "K": 512,
+  "construction": "GA, design Eb/N0 = 2.0 dB",
+  "crc": "none"
+ },
+ "snr": 2.0,
+ "L": 4,
+ "frames": 1000,
+ "stream": "default_rng([91001, 1024, 1]), first 1000 frames",
+ "index_map": "identity (both natural order; checked on noise-free codewords)",
+ "L1_vs_sc_minsum": {
+  "frames": 100,
+  "frames_with_any_mismatch": 0
+ },
+ "decision_bits_compared": 1024000,
+ "decision_bit_mismatches": 0,
+ "frames_with_any_mismatch": 0,
+ "mismatching_frames": [],
+ "frame_errors_ours": 12,
+ "smallest_final_pm_gap": 0.059112548828125,
+ "protocol_sha256": "0c6d6d2e34bdbbaa150c212194149d441ddee87b806c1c64a89ab15e73e7b2bb",
+ "env": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "numba": "0.68.1"
+ },
+ "elapsed_s": 235.5
+}

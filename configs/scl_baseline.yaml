@@ -1,0 +1,55 @@
+# =============================================================================
+# SCL SOFTWARE BASELINE (pure SCL — chọn path theo path metric, KHÔNG CRC)
+# =============================================================================
+# Vai trò: baseline THAM CHIẾU HIỆU NĂNG đặt trên đúng hợp đồng của mốc
+# v0.1-sc-baseline (cùng mã, cùng construction, cùng kênh, cùng seed protocol).
+# Không tối ưu phần cứng; không 5G NR đầy đủ; không phá SC baseline.
+#     python3 scripts/run_scl_baseline.py --config configs/scl_baseline.yaml
+
+version: v0.2-scl-baseline-rc
+frozen_reference: v0.1-sc-baseline          # đường SC lấy từ results/sc_baseline/
+inherits: configs/sc_baseline.yaml          # code/channel/decoder-conventions kế thừa
+
+list_sizes: [2, 4, 8]                       # L=8 là "optional" — bật sẵn
+
+selection_rule: "pure SCL: xuất path có path metric tốt nhất (min PM, KHÔNG CRC).
+                 CA-SCL (chọn qua CRC) là cấu hình tham chiếu khác, không thuộc file này."
+
+scl_logic:                                   # đặc tả logic bắt buộc (đúng yêu cầu)
+  frozen_bit: "không split path; gán giá trị frozen = 0; PM += pen(L_i, 0)"
+  info_bit: "split path thành u=0 và u=1; PM_u = PM + pen(L_i, u)"
+  path_metric: "miền LLR (Balatsoukas-Stimming 2015): pen(λ,u) = log(1+e^{-(1-2u)λ})"
+  pruning: "sort ổn định 2L ứng viên, giữ L path tốt nhất; hoán vị TOÀN BỘ bộ nhớ
+            trạng thái (LLR các tầng, partial sums, lịch sử bit) theo path cha"
+  output: "path PM nhỏ nhất"
+
+campaign:
+  n128:
+    ebn0_grid_db: [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0]
+    stopping: { target_frame_errors: 150, max_frames: 300000 }
+    batch: 1024
+  n1024:
+    # Ngân sách frame theo L (Python ~62/30/16 f/s): điểm chạm trần với FE < 100
+    # bị GẮN CỜ low_stat=1 trong CSV — theo publication rule, không công bố;
+    # đường cong dài hạn đối chiếu AFF3CT (xem AUDIT.md F1).
+    ebn0_grid_db:
+      L2: [1.0, 1.5, 2.0, 2.5, 3.0]
+      L4: [1.0, 1.5, 2.0, 2.5]
+      L8: [1.0, 1.5, 2.0, 2.5]
+    stopping:
+      L2: { target_frame_errors: 100, max_frames: 25000 }
+      L4: { target_frame_errors: 100, max_frames: 12000 }
+      L8: { target_frame_errors: 100, max_frames: 8000 }
+    batch: { L2: 1024, L4: 512, L8: 256 }
+
+seed_protocol:
+  seed: 20260724
+  rng: "default_rng([seed, point_index]) — độc lập từng điểm SNR; stream phụ
+        thuộc batch (batch ghi trong meta; khác batch của SC là chấp nhận được —
+        so sánh qua CI, không yêu cầu chung noise realization)"
+
+outputs:
+  results: "results/scl_baseline/scl_N{N}_K{K}_L{L}.csv (+ .meta.json, summary.json + SHA-256)"
+  figure: "figures/sc_vs_scl.png (FER & BER; đường SC lấy từ mốc đóng băng)"
+  metrics: "BER, FER≡BLER + CI Clopper–Pearson 95% (FER), frames, FE, BE,
+            frames/s đo được, ops/frame giải tích (f, g, PM, sort)"

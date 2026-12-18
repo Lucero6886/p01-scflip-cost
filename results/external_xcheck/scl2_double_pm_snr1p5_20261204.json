@@ -1,0 +1,24 @@
+{
+ "purpose": "EXP-025: SCL-2 (exact kernel, float32 LLRs) on the frames of Table I with the path metric accumulated in double precision",
+ "snr": 1.5,
+ "frames": 30000,
+ "stream": "default_rng([91001, 1024, 0])",
+ "stored_file": "regime_study/scl_N1024_K512_L2_snr1p5_20261128.npz",
+ "frame_errors_float32_pm": 3481,
+ "frame_errors_float64_pm": 3482,
+ "frames_with_different_outcome": 1,
+ "wrong_only_with_float32_pm": 0,
+ "wrong_only_with_float64_pm": 1,
+ "different_frames": [
+  {
+   "frame_index": 4551,
+   "wrong_float32_pm": false,
+   "wrong_float64_pm": true,
+   "pm_gap_float64": 7.553843363439228e-05
+  }
+ ],
+ "frames_with_pm_gap_below_1e_3": 3,
+ "smallest_pm_gap_float64": 7.553843363439228e-05,
+ "elapsed_s": 199.3,
+ "classification": "MEASURED"
+}

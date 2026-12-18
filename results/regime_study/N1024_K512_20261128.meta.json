@@ -1,0 +1,129 @@
+{
+ "purpose": "T = 1…8 with six-class error budget, alpha-tuned DSCF and per-frame outcomes (EXP-021)",
+ "N": 1024,
+ "K": 512,
+ "seed": 91001,
+ "schema_version": "regime-study-1",
+ "env": {
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "points": {
+  "1.5": {
+   "snr": 1.5,
+   "idx": 0,
+   "frames": 30000,
+   "activation_rate": 0.6165666666666667,
+   "frame_errors_sc": 8810,
+   "design_ebn0_db": 2.0,
+   "gate": {
+    "platt_a": 1.107529219015887,
+    "platt_b": -2.5436198200182853,
+    "eta": 0.013718
+   },
+   "alpha_tuned": 0.5,
+   "floor": 3150,
+   "err_miss": 56,
+   "err_multi": 2612,
+   "err_ml0": 482,
+   "activated_sc_wrong": 8754,
+   "pm_identity": {
+    "max_abs_dev": 8.426458009580529e-06,
+    "argmin_disagreements": 0,
+    "checked": 73988
+   },
+   "ml_type_violations": 0,
+   "elapsed_s": 138.8
+  },
+  "2": {
+   "snr": 2.0,
+   "idx": 1,
+   "frames": 150000,
+   "activation_rate": 0.23658666666666667,
+   "frame_errors_sc": 10921,
+   "design_ebn0_db": 2.0,
+   "gate": {
+    "platt_a": 1.107529219015887,
+    "platt_b": -2.5436198200182853,
+    "eta": 0.013718
+   },
+   "alpha_tuned": 0.5,
+   "floor": 2215,
+   "err_miss": 213,
+   "err_multi": 1204,
+   "err_ml0": 798,
+   "activated_sc_wrong": 10708,
+   "pm_identity": {
+    "max_abs_dev": 1.0533443798976805e-05,
+    "argmin_disagreements": 0,
+    "checked": 141952
+   },
+   "ml_type_violations": 0,
+   "elapsed_s": 329.4
+  },
+  "2.5": {
+   "snr": 2.5,
+   "idx": 2,
+   "frames": 200000,
+   "activation_rate": 0.049475,
+   "frame_errors_sc": 2384,
+   "design_ebn0_db": 2.0,
+   "gate": {
+    "platt_a": 1.107529219015887,
+    "platt_b": -2.5436198200182853,
+    "eta": 0.013718
+   },
+   "alpha_tuned": 0.5,
+   "floor": 425,
+   "err_miss": 93,
+   "err_multi": 89,
+   "err_ml0": 243,
+   "activated_sc_wrong": 2291,
+   "pm_identity": {
+    "max_abs_dev": 8.636867960376549e-06,
+    "argmin_disagreements": 0,
+    "checked": 39580
+   },
+   "ml_type_violations": 0,
+   "elapsed_s": 246.9
+  },
+  "3": {
+   "snr": 3.0,
+   "idx": 3,
+   "frames": 400000,
+   "activation_rate": 0.0073225,
+   "frame_errors_sc": 632,
+   "design_ebn0_db": 2.0,
+   "gate": {
+    "platt_a": 1.107529219015887,
+    "platt_b": -2.5436198200182853,
+    "eta": 0.013718
+   },
+   "alpha_tuned": 0.5,
+   "floor": 142,
+   "err_miss": 49,
+   "err_multi": 6,
+   "err_ml0": 87,
+   "activated_sc_wrong": 583,
+   "pm_identity": {
+    "max_abs_dev": 8.292342101867689e-06,
+    "argmin_disagreements": 0,
+    "checked": 11716
+   },
+   "ml_type_violations": 0,
+   "elapsed_s": 438.9
+  }
+ },
+ "alpha_validation_table": {
+  "0.1": 0.12054054054054053,
+  "0.2": 0.3567567567567568,
+  "0.3": 0.5943243243243244,
+  "0.4": 0.7108108108108109,
+  "0.5": 0.758108108108108,
+  "0.7": 0.7545945945945947,
+  "1.0": 0.7086486486486486,
+  "1.5": 0.642972972972973,
+  "2.0": 0.5989189189189189
+ },
+ "note_merge": "four SNR points were run as two parallel jobs (tags _pA: 2.0, 1.5 dB; _pB: 2.5, 3.0 dB) and merged; each point uses its own RNG stream default_rng([91001, N, idx])"
+}

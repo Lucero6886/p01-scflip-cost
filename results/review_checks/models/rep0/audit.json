@@ -1,0 +1,100 @@
+{
+ "purpose": "EXP-024 P2: audit of the frozen (1024,512) training data - labels dropped because the first error is outside the 32-candidate pool",
+ "rep": 0,
+ "data_seeds": {
+  "train": 41001,
+  "val": 41002
+ },
+ "init_seed": 42,
+ "gate": {
+  "platt_a": 1.107529219015887,
+  "platt_b": -2.5436198200182853,
+  "eta": 0.013718
+ },
+ "audit": {
+  "train": {
+   "by_snr": {
+    "1.5": {
+     "frames_kept": 5690,
+     "frames_simulated": 8400,
+     "correct_frames_kept": 3203,
+     "correct_weight": 1.8461,
+     "error_frames": 2487,
+     "gated_error_frames": 2467,
+     "first_error_in_pool": 2441,
+     "outside_pool": 26
+    },
+    "2": {
+     "frames_kept": 4198,
+     "frames_simulated": 17500,
+     "correct_frames_kept": 2915,
+     "correct_weight": 5.5633,
+     "error_frames": 1283,
+     "gated_error_frames": 1256,
+     "first_error_in_pool": 1253,
+     "outside_pool": 3
+    },
+    "2.5": {
+     "frames_kept": 2477,
+     "frames_simulated": 35000,
+     "correct_frames_kept": 2071,
+     "correct_weight": 16.704,
+     "error_frames": 406,
+     "gated_error_frames": 393,
+     "first_error_in_pool": 393,
+     "outside_pool": 0
+    }
+   },
+   "total": {
+    "error_frames": 4176,
+    "gated_error_frames": 4116,
+    "first_error_in_pool": 4087,
+    "outside_pool": 29
+   },
+   "pool_recall": 0.9929543245869776
+  },
+  "val": {
+   "by_snr": {
+    "1.5": {
+     "frames_kept": 1673,
+     "frames_simulated": 1800,
+     "correct_frames_kept": 1154,
+     "correct_weight": 1.1101,
+     "error_frames": 519,
+     "gated_error_frames": 516,
+     "first_error_in_pool": 508,
+     "outside_pool": 8
+    },
+    "2": {
+     "frames_kept": 1959,
+     "frames_simulated": 3750,
+     "correct_frames_kept": 1641,
+     "correct_weight": 2.0914,
+     "error_frames": 318,
+     "gated_error_frames": 315,
+     "first_error_in_pool": 315,
+     "outside_pool": 0
+    },
+    "2.5": {
+     "frames_kept": 1661,
+     "frames_simulated": 7500,
+     "correct_frames_kept": 1564,
+     "correct_weight": 4.7334,
+     "error_frames": 97,
+     "gated_error_frames": 94,
+     "first_error_in_pool": 94,
+     "outside_pool": 0
+    }
+   },
+   "total": {
+    "error_frames": 934,
+    "gated_error_frames": 925,
+    "first_error_in_pool": 917,
+    "outside_pool": 8
+   },
+   "pool_recall": 0.9913513513513513
+  }
+ },
+ "protocol_sha256": "0c6d6d2e34bdbbaa150c212194149d441ddee87b806c1c64a89ab15e73e7b2bb",
+ "tag": "20261201"
+}

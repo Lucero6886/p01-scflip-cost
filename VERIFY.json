@@ -1,0 +1,41 @@
+{
+ "tests": {
+  "ok": true,
+  "files": 11,
+  "last_lines": {
+   "test_crc.py": "6/6 tests passed.",
+   "test_decoder_contracts.py": "2/2 tests passed.",
+   "test_fixed_sc.py": "4/4 tests passed.",
+   "test_flip_metrics.py": "4/4 tests passed.",
+   "test_invariants.py": "26/26 tests passed.",
+   "test_ledger_bugs.py": "12/12 tests passed.",
+   "test_partial_recovery.py": "4/4 tests passed.",
+   "test_polar.py": "9/9 tests passed.",
+   "test_quantize.py": "7/7 tests passed.",
+   "test_scl_small.py": "5/5 tests passed.",
+   "test_stats.py": "4/4 tests passed."
+  }
+ },
+ "regenerate": {
+  "ok": true,
+  "cost": "orderings (number of the 243 weightings in which the inequality holds): {\"1.5\": {\"scl2_below_L12_D\": 243, \"L12_D_below_L12_R\": 243, \"H_D_below_scl2\": 0, \"H_R_below_scl2\": 0, \"H_D_below_L12_D\": 243, \"combos\": 243}, \"2\": {\"scl2_below_L12_D\": 243, \"L12_D_below_L12_R\": 243, \"H_D_below_scl2\": 243, \"H_R_below_scl2\": 133, \"H_D_below_L12_D\": 243, \"combos\": 243}, \"2.5\": {\"scl2_below_L12_D\": 27, \"L12_D_below_L12_R\": 243, \"H_D_below_scl2\": 243, \"H_R_below_scl2\": 243, \"H_D_below_L12_D\": 243, \"combos\": 243}, \"3\": {\"scl2_below_L12_D\": 9, \"L12_D_below_L12_R\": 243, \"H_D_below_scl2\": 243, \"H_R_below_scl2\": 243, \"H_D_below_L12_D\": 243, \"combos\": 243}}",
+  "analyse": "# saved analysis_20261201.json, variants_20261201.csv (960 dòng), pairs_20261201.csv; tái lập EXP-021: {'rows_compared': 96, 'mismatches': 0, 'what': 'gate L0 with D0.3, D0.5 and R: fe and six classes, T = 1..8, plus activation rate and C_m'}",
+  "same_content": {
+   "analysis_20261201.json": true,
+   "variants_20261201.csv": true,
+   "pairs_20261201.csv": true,
+   "cost_unit_weight_N1024_K512_20261201.json": true,
+   "cost_unit_weight_sensitivity_N1024_K512_20261201.csv": true
+  }
+ },
+ "paper": {
+  "ok": true,
+  "run": "wrote 5 files in C:\\Users\\admin\\AppData\\Local\\Temp\\tmpuuieox2y\\manuscripts and 3 figures in C:\\Users\\admin\\AppData\\Local\\Temp\\tmpuuieox2y\\figures; 1048 numbers defined",
+  "same_content": {
+   "manuscripts/numbers_v711.tex": true,
+   "manuscripts/table1_v711.tex": true,
+   "manuscripts/table2_v711.tex": true,
+   "manuscripts/figdata_v711.json": true
+  }
+ }
+}

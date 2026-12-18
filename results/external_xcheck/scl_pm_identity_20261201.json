@@ -1,0 +1,80 @@
+{
+ "purpose": "exact-kernel SCL of polarlib: path metric of every surviving path against the channel-correlation identity (EXP-024 P6b)",
+ "identity": "PM_l - PM_0 = MC_l - MC_0, MC = -1/2 * sum_j L_j * s_j(codeword of path l), computed in float64",
+ "points": {
+  "2_L2": {
+   "snr": 2.0,
+   "L": 2,
+   "frames": 20000,
+   "paths_checked": 40000,
+   "max_abs_dev": 0.00022017955780029297,
+   "argmin_disagreements": 0,
+   "frame_errors": 392,
+   "smallest_pm_gap": 0.002777099609375,
+   "elapsed_s": 207.2
+  },
+  "1.5_L2": {
+   "snr": 1.5,
+   "L": 2,
+   "frames": 10000,
+   "paths_checked": 20000,
+   "max_abs_dev": 0.00030703097581863403,
+   "argmin_disagreements": 1,
+   "frame_errors": 1156,
+   "smallest_pm_gap": 3.0517578125e-05,
+   "elapsed_s": 103.0
+  },
+  "3_L2": {
+   "snr": 3.0,
+   "L": 2,
+   "frames": 20000,
+   "paths_checked": 40000,
+   "max_abs_dev": 0.00010619685053825378,
+   "argmin_disagreements": 0,
+   "frame_errors": 9,
+   "smallest_pm_gap": 0.3186492919921875,
+   "elapsed_s": 197.1
+  },
+  "2_L4": {
+   "snr": 2.0,
+   "L": 4,
+   "frames": 5000,
+   "paths_checked": 20000,
+   "max_abs_dev": 0.00021830201148986816,
+   "argmin_disagreements": 0,
+   "frame_errors": 63,
+   "smallest_pm_gap": 0.010406494140625,
+   "elapsed_s": 96.6
+  },
+  "1.5_L4": {
+   "snr": 1.5,
+   "L": 4,
+   "frames": 5000,
+   "paths_checked": 20000,
+   "max_abs_dev": 0.00032007694244384766,
+   "argmin_disagreements": 1,
+   "frame_errors": 341,
+   "smallest_pm_gap": 3.0517578125e-05,
+   "elapsed_s": 93.2
+  }
+ },
+ "protocol_sha256": "0c6d6d2e34bdbbaa150c212194149d441ddee87b806c1c64a89ab15e73e7b2bb",
+ "scl_fast_selftest": {
+  "returncode": 0,
+  "last_line": "SELFTEST OK",
+  "lines": [
+   "(1024,512) L=2 2.0 dB 600 khung: tr\u00f9ng t\u1eebng bit = True; khung l\u1ed7i 16; g\u1ed1c 9.3s, l\u01b0\u1eddi 5.3s (\u00d71.76)",
+   "(1024,512) L=2 3.0 dB 600 khung: tr\u00f9ng t\u1eebng bit = True; khung l\u1ed7i 0; g\u1ed1c 8.7s, l\u01b0\u1eddi 5.6s (\u00d71.54)",
+   "(1024,512) L=4 1.5 dB 300 khung: tr\u00f9ng t\u1eebng bit = True; khung l\u1ed7i 19; g\u1ed1c 9.3s, l\u01b0\u1eddi 5.2s (\u00d71.79)",
+   "(512,256) L=2 2.5 dB 800 khung: tr\u00f9ng t\u1eebng bit = True; khung l\u1ed7i 4; g\u1ed1c 3.2s, l\u01b0\u1eddi 2.0s (\u00d71.57)",
+   "(128,64) L=8 2.0 dB 800 khung: tr\u00f9ng t\u1eebng bit = True; khung l\u1ed7i 65; g\u1ed1c 0.9s, l\u01b0\u1eddi 0.5s (\u00d71.61)",
+   "(1024,768) L=2 3.0 dB 400 khung: tr\u00f9ng t\u1eebng bit = True; khung l\u1ed7i 20; g\u1ed1c 10.5s, l\u01b0\u1eddi 5.2s (\u00d72.03)",
+   "(64,32) L=2 0.0 dB 2000 khung: tr\u00f9ng t\u1eebng bit = True; khung l\u1ed7i 1018; g\u1ed1c 0.2s, l\u01b0\u1eddi 0.1s (\u00d71.20)",
+   "(1024,512) 2.0 dB 2000 khung: SCL v\u1edbi L = 1 tr\u00f9ng SC = True",
+   "(512,256) 1.5 dB 2000 khung: SCL v\u1edbi L = 1 tr\u00f9ng SC = True",
+   "(1024,768) 3.0 dB 1000 khung: SCL v\u1edbi L = 1 tr\u00f9ng SC = True",
+   "(1024,256) 1.0 dB 1000 khung: SCL v\u1edbi L = 1 tr\u00f9ng SC = True",
+   "SELFTEST OK"
+  ]
+ }
+}

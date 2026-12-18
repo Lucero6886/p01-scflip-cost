@@ -1,0 +1,98 @@
+{
+ "purpose": "EXP-023 addendum 2: SNR-indexed gate thresholds (per-SNR validation rule)",
+ "N": 512,
+ "K": 256,
+ "hstar": "H_min",
+ "rule": "smallest activation keeping >= 99 % of the validation error frames AT THAT SNR",
+ "addendum2_sha256": "ced94379e1e67f4b0ce474b268971980eb9fa17cd6596d72f627962cc52b3047",
+ "thresholds": {
+  "1.5": {
+   "G7": {
+    "thr": 0.019557,
+    "val_activation": 0.5777777777777777,
+    "val_recall": 0.9910233393177738,
+    "val_error_frames": 557,
+    "val_frames": 1800,
+    "pooled_design_thr": 0.014611,
+    "permissive_thr": -1e+30,
+    "inside_superset": true
+   },
+   "Hstar": {
+    "thr": -2.0904288291931152,
+    "val_activation": 0.5822222222222222,
+    "val_recall": 0.9910233393177738,
+    "val_error_frames": 557,
+    "val_frames": 1800,
+    "pooled_design_thr": -2.821312189102173,
+    "permissive_thr": -1e+30,
+    "inside_superset": true
+   }
+  },
+  "2": {
+   "G7": {
+    "thr": 0.008969,
+    "val_activation": 0.3413333333333333,
+    "val_recall": 0.9901960784313726,
+    "val_error_frames": 408,
+    "val_frames": 3750,
+    "pooled_design_thr": 0.014611,
+    "permissive_thr": 0.00037577020496838107,
+    "inside_superset": true
+   },
+   "Hstar": {
+    "thr": -3.253293991088867,
+    "val_activation": 0.38533333333333336,
+    "val_recall": 0.9901960784313726,
+    "val_error_frames": 408,
+    "val_frames": 3750,
+    "pooled_design_thr": -2.821312189102173,
+    "permissive_thr": -5.658539295196533,
+    "inside_superset": true
+   }
+  },
+  "2.5": {
+   "G7": {
+    "thr": 0.007155,
+    "val_activation": 0.12253333333333333,
+    "val_recall": 0.9904761904761905,
+    "val_error_frames": 210,
+    "val_frames": 7500,
+    "pooled_design_thr": 0.014611,
+    "permissive_thr": 0.00026606632376309264,
+    "inside_superset": true
+   },
+   "Hstar": {
+    "thr": -3.487088203430176,
+    "val_activation": 0.1308,
+    "val_recall": 0.9904761904761905,
+    "val_error_frames": 210,
+    "val_frames": 7500,
+    "pooled_design_thr": -2.821312189102173,
+    "permissive_thr": -6.356055736541748,
+    "inside_superset": true
+   }
+  },
+  "3": {
+   "G7": {
+    "thr": 0.00144,
+    "val_activation": 0.0517,
+    "val_recall": 0.9915254237288136,
+    "val_error_frames": 590,
+    "val_frames": 120000,
+    "pooled_design_thr": 0.014611,
+    "permissive_thr": 2.1448134505746068e-05,
+    "inside_superset": true
+   },
+   "Hstar": {
+    "thr": -5.170398712158203,
+    "val_activation": 0.05670833333333333,
+    "val_recall": 0.9915254237288136,
+    "val_error_frames": 590,
+    "val_frames": 120000,
+    "pooled_design_thr": -2.821312189102173,
+    "permissive_thr": -8.906007766723633,
+    "inside_superset": true
+   }
+  }
+ }
+}

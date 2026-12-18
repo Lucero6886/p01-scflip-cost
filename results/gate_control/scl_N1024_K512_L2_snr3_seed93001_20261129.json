@@ -1,0 +1,22 @@
+{
+ "N": 1024,
+ "K": 512,
+ "design_ebn0_db": 2.0,
+ "L": 2,
+ "snr": 3.0,
+ "frames": 800000,
+ "frame_errors": 285,
+ "fer": 0.00035625,
+ "stream": "default_rng([93001, 1024, 512, 3]), batch 1000",
+ "selection": "minimum path metric, no CRC",
+ "decoder": "SCLDecoderLazy (bit-identical to polarlib.scl.SCLDecoder; scl_fast.py --selftest)",
+ "merged_from": [
+  "scl_N1024_K512_L2_snr3_seed93001_20261129_part0_400000.npz",
+  "scl_N1024_K512_L2_snr3_seed93001_20261129_part400000_800000.npz"
+ ],
+ "elapsed_s": 5151.7,
+ "env": {
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "purpose": "EXP-025: cause of the argmin disagreements of the exact-kernel SCL decoder (three arithmetic variants of one algorithm)",
+ "point": "1.5_L4",
+ "snr": 1.5,
+ "L": 4,
+ "frames": 5000,
+ "stream": "default_rng([91001, 1024, grid index]), as scl_xcheck.frames_of",
+ "variants": {
+  "f32_f32": {
+   "argmin_disagreements": 1,
+   "max_abs_dev": 0.00032007694244384766,
+   "frame_errors": 341,
+   "smallest_pm_gap": 3.0517578125e-05
+  },
+  "f32_f64": {
+   "argmin_disagreements": 0,
+   "max_abs_dev": 3.777114272907056e-06,
+   "frame_errors": 342,
+   "smallest_pm_gap": 2.8758534710959793e-05
+  },
+  "f64_f64": {
+   "argmin_disagreements": 0,
+   "max_abs_dev": 7.389644451905042e-13,
+   "frame_errors": 342,
+   "smallest_pm_gap": 2.872943878173828e-05
+  }
+ },
+ "comparisons": {
+  "selected_word_differs_f32f32_vs_f64f64": 1,
+  "surviving_set_differs_f32f32_vs_f64f64": 0,
+  "selected_word_differs_f32f32_vs_f32f64": 1
+ },
+ "disagreeing_frames_f32_f32": [
+  {
+   "frame_index": 4551,
+   "pm_float32": [
+    313.1071472167969,
+    313.107177734375,
+    317.7047119140625,
+    318.185302734375
+   ],
+   "channel_metric_float64": [
+    -1407.5512528545805,
+    -1407.5513279862353,
+    -1402.9537579245516,
+    -1402.47305328917
+   ],
+   "argmin_pm": 0,
+   "argmin_channel_metric": 1,
+   "pm_gap_float32": 3.0517578125e-05,
+   "float32_ulp_at_pm": 3.0517578125e-05,
+   "channel_metric_gap": 7.513165473937988e-05,
+   "hamming_distance_between_the_two_codewords": 16,
+   "transmitted_word_among_surviving_paths": [
+    true,
+    false,
+    false,
+    false
+   ],
+   "frame_error_with_pm_choice": false,
+   "frame_error_with_channel_metric_choice": true,
+   "f64_pm": [
+    313.1074263419006,
+    313.10750147355577,
+    317.7049964035846,
+    318.18570103896633
+   ],
+   "f64_channel_metric": [
+    -1407.5513279862353,
+    -1407.5512528545805,
+    -1402.9537579245516,
+    -1402.47305328917
+   ],
+   "f64_argmin_pm": 0,
+   "f64_argmin_channel_metric": 0,
+   "f64_selected_word_equals_f32_channel_metric_choice": true,
+   "f32f64_argmin_pm": 0,
+   "f32f64_selected_word_equals_f32_channel_metric_choice": true
+  }
+ ],
+ "elapsed_s": 213.8,
+ "classification": "MEASURED"
+}

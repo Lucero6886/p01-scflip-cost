@@ -1,0 +1,60 @@
+{
+ "purpose": "EXP-025: effect of double-precision path-metric accumulation on the SCL-2 baseline of P01 (frames of Table I)",
+ "frames": 780000,
+ "frames_with_different_outcome": 1,
+ "max_abs_change_of_error_count": 1,
+ "points": {
+  "1.5": {
+   "frames": 30000,
+   "frame_errors_float32_pm": 3481,
+   "frame_errors_float64_pm": 3482,
+   "frames_with_different_outcome": 1,
+   "wrong_only_with_float32_pm": 0,
+   "wrong_only_with_float64_pm": 1,
+   "frames_with_pm_gap_below_1e_3": 3,
+   "smallest_pm_gap_float64": 7.553843363439228e-05,
+   "different_frames": [
+    {
+     "frame_index": 4551,
+     "wrong_float32_pm": false,
+     "wrong_float64_pm": true,
+     "pm_gap_float64": 7.553843363439228e-05
+    }
+   ]
+  },
+  "2": {
+   "frames": 150000,
+   "frame_errors_float32_pm": 2784,
+   "frame_errors_float64_pm": 2784,
+   "frames_with_different_outcome": 0,
+   "wrong_only_with_float32_pm": 0,
+   "wrong_only_with_float64_pm": 0,
+   "frames_with_pm_gap_below_1e_3": 4,
+   "smallest_pm_gap_float64": 5.221178469128063e-06,
+   "different_frames": []
+  },
+  "2.5": {
+   "frames": 200000,
+   "frame_errors_float32_pm": 547,
+   "frame_errors_float64_pm": 547,
+   "frames_with_different_outcome": 0,
+   "wrong_only_with_float32_pm": 0,
+   "wrong_only_with_float64_pm": 0,
+   "frames_with_pm_gap_below_1e_3": 2,
+   "smallest_pm_gap_float64": 0.00048235921588002384,
+   "different_frames": []
+  },
+  "3": {
+   "frames": 400000,
+   "frame_errors_float32_pm": 156,
+   "frame_errors_float64_pm": 156,
+   "frames_with_different_outcome": 0,
+   "wrong_only_with_float32_pm": 0,
+   "wrong_only_with_float64_pm": 0,
+   "frames_with_pm_gap_below_1e_3": 0,
+   "smallest_pm_gap_float64": 0.005609875431332512,
+   "different_frames": []
+  }
+ },
+ "classification": "MEASURED"
+}
