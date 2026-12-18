@@ -1,0 +1,14 @@
+{
+  "upload_type": "software",
+  "title": "Reproduction package: On the Cost and Limits of Neural-Assisted CRC-Free SC-Flip Polar Decoding",
+  "description": "<p>Code, frozen datasets, trained models, per-frame decoding outcomes and the scripts that generate every number, table and figure of the letter <em>On the Cost and Limits of Neural-Assisted CRC-Free SC-Flip Polar Decoding</em> (submitted to IEEE Communications Letters). The manuscript itself is not included. <code>MANIFEST.json</code> lists the size and SHA-256 of every file; <code>VERIFY.json</code> records the self-check run before release. See <code>README.md</code> for how to rerun the checks.</p>",
+  "creators": [
+    {"name": "Dinh, Nam Van", "affiliation": "Phenikaa School of Computing, Phenikaa University, Hanoi, Vietnam"},
+    {"name": "Le, Thuan Van", "affiliation": "Faculty of Electrical and Electronic Engineering, Phenikaa School of Engineering, Phenikaa University, Hanoi, Vietnam"},
+    {"name": "Nguyen, Cong Luong", "affiliation": "Phenikaa School of Computing, Phenikaa University, Hanoi, Vietnam"}
+  ],
+  "access_right": "open",
+  "license": "mit",
+  "keywords": ["polar codes", "SC-flip decoding", "dynamic SC-flip", "neural-assisted decoding", "selective decoding", "operation count", "reproducibility"],
+  "version": "1.0"
+}
